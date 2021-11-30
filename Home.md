@@ -9,10 +9,7 @@ Welcome to the Nanolux wiki!
 
 
 Requirements
-1. The microcontroller used will be the ESP32 Feather.
-* Analog pins will be used for receiving audio signals
-* This will be a mixed voltage board containing 3V and 5V.
-* Be able to program it on the Arduino IDE.
+1. Project Partner requirement: The device will display at least 
 2. The user will be able to select between 2 inputs.
 * 3.5mm headphone jack
 * built-in microphone.
