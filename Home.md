@@ -5,7 +5,7 @@ Welcome to the Nanolux wiki!
 [John Zontos](zontosj@oregonstate.edu) - Software Engineer \
 [Evan Cochran](cochraev@oregonstate.edu) - Hardware Egineer \
 [Longjie Guan](guanl@oregonstate.edu) - Software Engineer \
-[Wei Ming](weimi@oregonstate.edu) - Software Engineer
+[Ming Wei](weimi@oregonstate.edu) - Software Engineer \
 
 
 Requirements
