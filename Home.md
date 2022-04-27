@@ -12,7 +12,7 @@ Requirements
 1. Project Partner requirement: The device will display at least 
 2. The user will be able to select between 2 inputs.
 * 3.5mm headphone jack
-* built-in microphone.
+* MAX4466 microphone.
 3. There will be throughput for the jack, enabling the audiolux to be hooked up in series with more equipment.
 * Audio signal sampled by the ESP32 will still be present on the output side
 4. The Audiolux will control patterns of brightness and color on the LEDs, corresponding to audio inputs.
