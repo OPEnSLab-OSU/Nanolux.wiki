@@ -57,6 +57,13 @@ Version 1.2 PCB is the official designed PCB for the AudioLux Project team. It i
 
 After you finish the electronic components preparation stage, we can move on and start to solder. This section shows you how to solder the PCB, the basis, and the completed artifact.
 
+## Schematic
+
+Here is the schematic for the AudioLux Project design. J5 is one source of audio input, "microphone input". J1(in) is another source of audio input, "audio cable input". They combine together and connect to the potentiometer to form a switching circuit. When the audio cable does not plug in, the microphone works by "MICOUTPS" to potentiometer via passing Left and right channels. After the audio cable plugin, it will dominate the input and shield the microphone. Potentiometers are able to adjust the volume output for both modes. The output of the input source will go to the analog pin in ESP32 Feather regulated by a potentiometer, and the ESP32 Feather is the processor that we apply. The LM317 is the voltage regulator with an input of 5V and an output of 3.3V. Since we have both 3.3V and 5V devices, 74AHct125 is a chip to balance them.
+
+![sch](https://user-images.githubusercontent.com/45375517/168691549-a256bb45-1915-4e87-b1a1-149e5e9d9658.png)
+
+
 ## Board Top
 
 For Version 1.2, the PCB was added with more silkscreen onto it. The silkscreen includes labels and corresponding values, which is a great source to follow when you are soldering. For our design, the resistor does not have direction, so you don't need to care about that. Remember one thing is that C1, C2, and C4 are non-polarized capacitors, while C3, C5, and C6 are polarized. 
