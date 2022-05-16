@@ -12,7 +12,11 @@ Here, you can find our [User Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki
 **4B** Audio jack output \
 **5** 5V power source
 
-The onboard microphone is used to pick up ambient noise in the room. It is only capable of mono analysis. The pattern cycle button is pressed to go to the next pattern. Please note the first pattern is blank to avoid any unexpected current draw on start up; press the button to begin displaying the patterns. The signal attenuation is a knob that can be rotated to adjust the perceived volume of the signal. It works for both the mic and audio jacks, and does not affect the audio jack output. The audio jack input and output are 3.5mm jacks which can be used with phones, computers, etc. As long as both are plugged in, it doesn't matter which one is input and which one is output, and the microphone will not be connected to the system. Power for the system is supplied via a 5v regulated wall adapter. It is recommended to support a minimum of 3 amps, and the regulator must be 5 volts. 
+The onboard microphone is used to pick up ambient noise in the room. It is only capable of mono analysis. \
+The pattern cycle button is pressed to go to the next pattern. Please note the first pattern is blank to avoid any unexpected current draw on start up; press the button to begin displaying the patterns. \
+The signal attenuation is a knob that can be rotated to adjust the perceived volume of the signal. It works for both the mic and audio jacks, and does not affect the audio jack output. \
+The audio jack input and output are 3.5mm jacks which can be used with phones, computers, etc. As long as both are plugged in, it doesn't matter which one is input and which one is output. When plugged in, the microphone will not be connected to the system. \
+Power for the system is supplied via a 5v regulated wall adapter. It is recommended to support a minimum of 3 amps, and the regulator must be 5 volts. 
 
 
 ## Team
