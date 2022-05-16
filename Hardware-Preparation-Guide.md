@@ -14,6 +14,17 @@ Version 1.1 PCB is the official designed PCB for the AudioLux Project team. It i
 
 ![d6](https://user-images.githubusercontent.com/45375517/168652082-a6cd5f70-175f-4e44-b696-5250dc9eb158.png)
 
+## Assembly Parts Necessaries
+1. ESP32 Feather --> MS1
+2. MAX4466 --> J5
+3. 74AHCT125 --> U1
+4. STX-3120-5B(3.50mm Headphone Phone Jack Stereo) --> J1,J6
+5. PDB182-K430K-104A(100k Ohm Gang Logarithmic Panel Mount Potentiometer) --> R1
+6. DC Barrel Power Jack/Connector --> J4
+7. MakerSpot 6mm 2 Pin Panel PCB Momentary Tactile Tact Push Button Switch Through Hole Breadboard(Button) --> J3
+8. LM317MABTG --> IC2
+
+
 
 
 # Soldering Tools Preparation
