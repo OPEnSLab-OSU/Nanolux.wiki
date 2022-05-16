@@ -26,7 +26,7 @@ Version 1.2 PCB is the official designed PCB for the AudioLux Project team. It i
 
 ### Step 5: Visit the OSUPARK PCB manufacturer's website and click "Browse for files" to upload the zip file
 
-![d5](https://user-images.githubusercontent.com/45375517/168651464-702ed863-e160-42ce-8026-7def3e69bee2.png)
+![d5](https://user-images.githubusercontent.com/45375517/168688306-3c20ab56-cafa-41c9-b772-c48947489d54.png)
 
 ### Step 6: Check the design and order by clicking the continue
 
@@ -67,7 +67,7 @@ For Version 1.2, the PCB was added with more silkscreen onto it. The silkscreen 
 
 ## Board Bottom
 
-
+Generally, the top layer is designed for placing the parts. For our design, we don't place parts on the bottom layer. The benefit of placing parts on a single layer will be convenient for the enclosure design. Here are some suggestions for utilizing the bottom layer. The bottom layer includes many coopers which can be used for soldering or strengthening the soldering. 
 
 ![dd2](https://user-images.githubusercontent.com/45375517/168684931-a7df8afb-7f2a-4a4c-bfea-97740d941b07.png)
 
