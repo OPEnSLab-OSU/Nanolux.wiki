@@ -1,1 +1,1 @@
-Here is the hardware part guide.
+Electronic Components Preparation
