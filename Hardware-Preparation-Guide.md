@@ -71,4 +71,7 @@ Generally, the top layer is designed for placing the parts. For our design, we d
 
 ![dd2](https://user-images.githubusercontent.com/45375517/168684931-a7df8afb-7f2a-4a4c-bfea-97740d941b07.png)
 
+## Artifact
+
+![art](https://user-images.githubusercontent.com/45375517/168689416-59409c87-d02c-4a94-813b-52ef2a816b56.jpg)
 
