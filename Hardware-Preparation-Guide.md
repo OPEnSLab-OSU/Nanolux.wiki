@@ -53,5 +53,10 @@ Version 1.2 PCB is the official designed PCB for the AudioLux Project team. It i
 
 **Annotation: J1 and J6 are the same parts**
 
-# Soldering Tools Preparation
+# Soldering Tutorial
+
+After you finish the electronic components preparation stage, we can move on and start to solder. This section gonna shows you how to solder the PCB, the basis, and the completed artifact.
+
+![dd1](https://user-images.githubusercontent.com/45375517/168684280-08c58fc5-ba00-44ca-bc0c-c45db6004b25.png)
+
 
