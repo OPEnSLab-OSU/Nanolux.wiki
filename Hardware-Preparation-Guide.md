@@ -59,6 +59,16 @@ After you finish the electronic components preparation stage, we can move on and
 
 ## Board Top
 
+For Version 1.2, the PCB was added with more silkscreen onto it. The silkscreen includes labels and corresponding values, which is a great source to follow when you are soldering. For our design, the resistor does not have direction, so you don't need to care about that. Remember one thing is that C1, C2, and C4 are non-polarized capacitors, while C3, C5, and C6 are polarized. 
+
+**Annotation: there is a dot shape silkscreen on the top-left corner of indicates the pin 1**
+
 ![dd1](https://user-images.githubusercontent.com/45375517/168684280-08c58fc5-ba00-44ca-bc0c-c45db6004b25.png)
 
 ## Board Bottom
+
+
+
+![dd2](https://user-images.githubusercontent.com/45375517/168684931-a7df8afb-7f2a-4a4c-bfea-97740d941b07.png)
+
+
