@@ -1,1 +1,1 @@
-# ### Electronic Components Preparation
+# Electronic Components Preparation
