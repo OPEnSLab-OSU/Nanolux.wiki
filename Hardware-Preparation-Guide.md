@@ -83,7 +83,7 @@ Generally, the top layer is designed for placing the parts. For our design, we d
 
 The picture below shows the artifact. After you finish the soldering process, you are free to compare with the artifact. During the soldering, it is also a good macro reference that is able to verify the direction of interfaces.
 
-![art](https://user-images.githubusercontent.com/45375517/168689416-59409c87-d02c-4a94-813b-52ef2a816b56.jpg)
+![10](https://user-images.githubusercontent.com/45375517/170315713-b81298be-8dc6-4684-8602-ffaf954ea01c.jpg)
 
 
 **You are done!**
