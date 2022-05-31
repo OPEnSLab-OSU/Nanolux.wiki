@@ -85,4 +85,9 @@ Select the port for your local environment to run the Arduino file.
 
 <img width="549" alt="Screen Shot 2022-05-09 at 16 34 42" src="https://user-images.githubusercontent.com/46466611/167515081-65d23ac1-22db-473f-a868-bf6bbcb551ad.png">
  
+Next, go to the Manage Libraries, search Arduinofft and then install the latest version.
+
+<img width="802" alt="Screen Shot 2022-05-31 at 14 47 39" src="https://user-images.githubusercontent.com/46466611/171298855-75190269-ffd1-42ea-be91-da89a971037c.png">
+
+
 ### After the setting is done, now you can upload your blink file to your board and see the board is blinking to you.
