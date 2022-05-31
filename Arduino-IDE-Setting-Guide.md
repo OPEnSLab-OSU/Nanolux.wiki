@@ -91,3 +91,4 @@ Next, go to the Manage Libraries, search Arduinofft and then install the latest 
 
 
 ### After the setting is done, now you can upload your blink file to your board and see the board is blinking to you.
+### Also, you can compile and upload the Nanolux.ino to your board for testing.
