@@ -79,6 +79,10 @@ Wait a few seconds then you've installed it
 
 Go back to the Boards Manager to find the Adafruit ESP32 Feather, then set other parts using this picture.
 
+<img width="787" alt="Screen Shot 2022-05-31 at 14 39 14" src="https://user-images.githubusercontent.com/46466611/171288958-f85b1a62-44a0-4582-a21d-761c8b0a5184.png">
+
+Select the port for your local environment to run the Arduino file.
+
 <img width="549" alt="Screen Shot 2022-05-09 at 16 34 42" src="https://user-images.githubusercontent.com/46466611/167515081-65d23ac1-22db-473f-a868-bf6bbcb551ad.png">
  
 ### After the setting is done, now you can upload your blink file to your board and see the board is blinking to you.
