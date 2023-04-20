@@ -126,7 +126,7 @@ void sample_band_call() {
 
 [ int ] **`nvp()`**   -   Returns an `int` where 1 correlates if there exists noise and 0 for when the noise is periodic.
 
-[ int* ] **`drum_identify`**   -   Calculates and returns an array of integers representing kick, snare, cymbal. For example:
+[ int* ] **`drum_identify()`**   -   Calculates and returns an array of integers representing kick, snare, cymbal. For example:
 
 ```
 KICK only
