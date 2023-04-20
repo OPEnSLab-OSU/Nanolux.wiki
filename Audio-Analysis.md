@@ -1,6 +1,4 @@
-## Audio Analysis Variables
-###### Note: While all audio analysis functions are available to be called and referenced, there exists a corresponding global variable that is reliably being updated constantly.
-
+# Audio Analysis Variables
 ## **Globally Defined**
 
 **`SAMPLES`**   -   An integer(`int`) of samples captured by the microphone which corresponds to the amount of data points captured every iteration by the Nanolux hardware. Must be some power of 2 between 128-1024.
