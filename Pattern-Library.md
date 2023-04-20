@@ -53,4 +53,3 @@
 **`void spring_mass_3()`**  -  Simulates five masses on invisible springs. Each spring responds to a different range of pitches, much like a five-band split. The largest mass responds to the bassier end, and the smallest mass responds to high pitch notes. Each mass has a set color and set spring constant. 
 
 **`void classical()`**  -  Generates an abstract ambient pattern that is designed to work well with classical music. Color is determined by formant analysis, which is mapped to a pre-selected color palette (myPal determined by hue_gp).
-
