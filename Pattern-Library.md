@@ -23,21 +23,29 @@
 
 **`NUM_PATTERNS`**   -   Defines the number of patterns in the pattern list (make sure to update this manually)
 
-**`gPatterns `**   -   A list defines as SimplePatternList containing the names of every pattern currently loaded. Update this list and boot onto the hardware to update what patterns are on the Nanolux.
+**`gPatterns`**   -   A list defines as SimplePatternList containing the names of every pattern currently loaded. Update this list and boot onto the hardware to update what patterns are on the Nanolux.
 
 **`vbrightness`**   -   An integer(`uint8_t`) that exists on a scale of 0-255 representing the volume rescaled to be used as a default brightness value based on volume.
 
 
 # Global Functions
 
-**`nextPattern()`**   -   Void function that increments the gCurrentPatternNumber variable. This value determines which pattern is selected from the pattern function list.
+**`void nextPattern()`**   -   Increments the gCurrentPatternNumber variable. This value determines which pattern is selected from the pattern function list.
 
-**`layer_patterns()`**   -   
+**`void layer_patterns()`**   -   
 
-**`setColorHSV()`**   -   
+**`void setColorHSV()`**   -   
 
-**`freq_hue_vol_brightness()`**   -   Void function that sets the entire LED strip to a single color based on the current fHue value, where brightness is determined by volume via the vbrightness variable.
+**`void freq_hue_vol_brightness()`**   -   Sets the entire LED strip to a single color based on the current fHue value, where brightness is determined by volume via the vbrightness variable.
 
-**`freq_confetti_vol_brightness()`**   -   Void function that generates 'confetti' on the LED strip. The colors are based on the fHue value with slight random variance, where brightness and confetti density are both determined by volume via the vbrightness variable.
+**`void freq_confetti_vol_brightness()`**   -   Generates 'confetti' on the LED strip. The colors are based on the fHue value with slight random variance, where brightness and confetti density are both determined by volume via the vbrightness variable.
 
-**`volume_level_middle_bar_freq_hue()`**   -   Void function that generates stereo output on the LED strip. The colors are based on the fHue value, and the number of LEDs lit is determined by the volume from a given input source. The lights start in the middle and expand outwards.
+**`void volume_level_middle_bar_freq_hue()`**   -   Generates stereo output on the LED strip. The colors are based on the fHue value, and the number of LEDs lit is determined by the volume from a given input source. The lights start in the middle and expand outwards.
+
+**`void freq_hue_trail()`**   -   Outputs a steady moving stream of lights where each pixel correlates to a previous fHue value. Visually tracks pitch over time, with brightness determined by volume.
+
+**`void blank()`**   -   Sets the LED strip to blank.
+
+**`void spring_mass_1()`**  -  Simulates a mass on an invisible spring. The color is determined by fHue, and the amplitude of the movement of the mass is determined by the volume. Uses a cosine wave to emulate the correct simple harmonic motion with physics principles. Oscillation rate is constant.
+
+**`void spring_mass_2()`**  -  Simulates a mass on an invisible spring. The color is determined by fHue, and the spring constant is determined by the pitch, so higher pitch input will cause faster oscillations. Uses a cosine wave to emulate the correct simple harmonic motion with physics principles.
