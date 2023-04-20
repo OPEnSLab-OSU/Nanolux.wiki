@@ -69,27 +69,27 @@ void func() {
 
 # Audio Analysis Functions
 
-[ ] **`sample_audio()`**   -   Updates the frequency array and the frequency buffer.
+**`void sample_audio()`**   -   Updates the frequency array and the frequency buffer.
 
-[ ] **`noise_gate(int threshold)`**   -   Applies a Noise Gate relative to the minimum value being passed in (currently defined by "NOISE_GATE_THRESH").
+**`void noise_gate(int threshold)`**   -   Applies a Noise Gate relative to the minimum value being passed in (currently defined by "NOISE_GATE_THRESH").
 
-[ ] **`update_volume()`**   -   Updates the volume value each frame.
+**`void update_volume()`**   -   Updates the volume value each frame.
 
-[ ] **`update_max_delta()`**   -   Updates the maxDelta value each frame.
+**`void update_max_delta()`**   -   Updates the maxDelta value each frame.
 
-[ ] **`update_peak()`**   -   Updates the peak value each frame.
+**`void update_peak()`**   -   Updates the peak value each frame.
 
-[ ] **`update_noise()`**   -   Updates the noisiness versus periodicity boolean value each frame.
+**`void update_noise()`**   -   Updates the noisiness versus periodicity boolean value each frame.
 
-[ ] **`update_drums()`**   -   Updates the drums boolean array each frame.
+**`void update_drums()`**   -   Updates the drums boolean array each frame.
 
-[ ] **`update_formants()`**   -   Updates the formants array each frame.
+**`void update_formants()`**   -   Updates the formants array each frame.
 
-[ ] **`update_five_band_split()`**   -   Updates the five band split array each frame.
+**`void update_five_band_split()`**   -   Updates the five band split array each frame.
 
-[ ] **`update_five_samples_split()`**   -   Updates the five samples split array each frame.
+**`void update_five_samples_split()`**   -   Updates the five samples split array each frame.
 
-[ double* ] **`density_formant()`**   -   Calculates and returns an array of the first 3 formants based on dense regions. If invoking this function, make sure to delete the array you create at the end.
+**`double* density_formant()`**   -   Calculates and returns an array of the first 3 formants based on dense regions. If invoking this function, make sure to delete the array you create at the end.
 
 For example:
 
@@ -102,7 +102,7 @@ void formant_call() {
 ```
 
 
-[ double* ] **`band_split_bounce()`**   -   Calculates and returns an array of five band split. If invoking this function, make sure to delete the array you create at the end.
+**`double* band_split_bounce()`**   -   Calculates and returns an array of five band split. If invoking this function, make sure to delete the array you create at the end.
 For example:
 
 ```c++
@@ -113,7 +113,7 @@ void split_band_call() {
 }
 ```
 
-[ double* ] **`band_sample_bounce()`**   -   Calculates and returns an array of five sample split. If invoking this function, make sure to delete the array you create at the end.
+**`double* band_sample_bounce()`**   -   Calculates and returns an array of five sample split. If invoking this function, make sure to delete the array you create at the end.
 For example:
 
 ```c++
@@ -124,9 +124,9 @@ void sample_band_call() {
 }
 ```
 
-[ int ] **`nvp()`**   -   Returns an `int` where 1 correlates if there exists noise and 0 for when the noise is periodic.
+**`int nvp()`**   -   Returns an `int` where 1 correlates if there exists noise and 0 for when the noise is periodic.
 
-[ int* ] **`drum_identify()`**   -   Calculates and returns an array of integers representing kick, snare, cymbal. For example:
+**`int* drum_identify()`**   -   Calculates and returns an array of integers representing kick, snare, cymbal. For example:
 
 ```
 KICK only
@@ -137,11 +137,4 @@ SNARE only
 
 etc.
 ```
-
-
-
-
-
-
-
 
