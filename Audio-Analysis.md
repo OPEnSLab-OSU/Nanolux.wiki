@@ -1,4 +1,4 @@
-# Audio Analysis
+# Audio Analysis Variables
 ##### Note: While all audio analysis functions are available to be called and referenced, there exists a corresponding global variable that is reliably being updated constantly.
 
 # **Globally Defined**
