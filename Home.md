@@ -6,6 +6,6 @@ The following Wiki is a complete accounting of the software stack involved with 
 ## Available Topics
 ### [Audio Analysis](https://github.com/kalidasv/Nanolux/wiki/Audio-Analysis)
 ### [Custom Utility Functions](https://github.com/kalidasv/Nanolux/wiki/Utility-Functions)
-### Pattern Library
+### [Pattern Library](https://github.com/kalidasv/Nanolux/wiki/Pattern-Library)
 ### Web App
 
