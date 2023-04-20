@@ -1,7 +1,7 @@
-# Audio Analysis Variables
-##### Note: While all audio analysis functions are available to be called and referenced, there exists a corresponding global variable that is reliably being updated constantly.
+## Audio Analysis Variables
+###### Note: While all audio analysis functions are available to be called and referenced, there exists a corresponding global variable that is reliably being updated constantly.
 
-# **Globally Defined**
+## **Globally Defined**
 
 **`SAMPLES`**   -   An integer(`int`) of samples captured by the microphone which corresponds to the amount of data points captured every iteration by the Nanolux hardware. Must be some power of 2 between 128-1024.
 
@@ -19,7 +19,7 @@
 
 **`MIN_VOLUME`**   -   An integer(`int`) which defines the minimum volume the hardware unit may capture. This is in contrast with the NOISE_GATE_THRESH which defines at the software level the minimum volume.
 
-# **Basic Globally Available**
+## **Basic Globally Available**
 
 **`vReal[SAMPLES]`**   -   An array of `double`s that is `SAMPLES` long containing every frequency and the amount of the frequency in each element of the array.
 
@@ -45,7 +45,7 @@
 
 **`checkVolume`**   -   A decimal `double` that is the volume every 2 seconds. 
 
-# **Advanced Globally Available**
+## **Advanced Globally Available**
 
 **`formants[3]`**   -   An array of decimals `double` that is the first 3 [formant frequencies](https://en.wikipedia.org/wiki/Formant) [F0, F1, F2].
 
@@ -56,6 +56,16 @@
 **`fbs[5]`**   -   An array of decimals `double` that is the volume in a five band split. This means the volume in each 1/5 of the frequency array based on pure frequency.
 
 **`fss[5]`**   -   An array of decimals `double` that is the volume in a five band split. This means the volume of in each 1/5 of the frequency array based on samples. 
+
+
+## Audio Analysis Functions
+
+**`sample_audio()`**   -   Updates the frequency array and the frequency buffer.
+
+**`noise_gate(int threshold)`**   -   Applies a Noise Gate relative to the minimum value being passed in (currently defined by "NOISE_GATE_THRESH").
+
+**`update_volume()`**   -   Updates the volume of each frame.
+
 
 
 
