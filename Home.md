@@ -1,0 +1,10 @@
+# Welcome to the Nanolux Wiki!
+
+## Overview
+### The following Wiki is a complete accounting of the software stack involved with building software on top of the Nanolux hardware. Each topic will explain an available component involved with the hardware if using the library file system currently marked: [jastLED_pcb_test_3](https://github.com/OPEnSLab-OSU/Nanolux/tree/main/jastLED_pcb_test_3).
+
+## Available Topics
+### Audio Analysis
+### Pattern Library
+### Web App
+
