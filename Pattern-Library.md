@@ -27,3 +27,8 @@
 
 **`vbrightness`**   -   An integer(`uint8_t`) that exists on a scale of 0-255 representing the volume rescaled to be used as a default brightness value based on volume.
 
+
+# Global Functions
+
+
+
