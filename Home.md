@@ -9,3 +9,8 @@ The following Wiki is a complete accounting of the software stack involved with 
 ### [Pattern Library](https://github.com/kalidasv/Nanolux/wiki/Pattern-Library)
 ### Web App
 
+## 3d Housing Models
+
+### [Blender File](https://github.com/kalidasv/Nanolux/blob/main/nanolux.blend)
+
+### [FBX File](https://github.com/kalidasv/Nanolux/blob/main/nanolux.fbx)
