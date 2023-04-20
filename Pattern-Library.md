@@ -49,3 +49,8 @@
 **`void spring_mass_1()`**  -  Simulates a mass on an invisible spring. The color is determined by fHue, and the amplitude of the movement of the mass is determined by the volume. Uses a cosine wave to emulate the correct simple harmonic motion with physics principles. Oscillation rate is constant.
 
 **`void spring_mass_2()`**  -  Simulates a mass on an invisible spring. The color is determined by fHue, and the spring constant is determined by the pitch, so higher pitch input will cause faster oscillations. Uses a cosine wave to emulate the correct simple harmonic motion with physics principles.
+
+**`void spring_mass_3()`**  -  Simulates five masses on invisible springs. Each spring responds to a different range of pitches, much like a five-band split. The largest mass responds to the bassier end, and the smallest mass responds to high pitch notes. Each mass has a set color and set spring constant. 
+
+**`void classical()`**  -  Generates an abstract ambient pattern that is designed to work well with classical music. Color is determined by formant analysis, which is mapped to a pre-selected color palette (myPal determined by hue_gp).
+
