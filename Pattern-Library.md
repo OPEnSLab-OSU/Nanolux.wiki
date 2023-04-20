@@ -1,6 +1,6 @@
 # Globally Defined
 
-**`NUM_LEDS`**   -   Defines the number of leds on the light strip being used.
+**`NUM_LEDS`**   -   Defines the number of LEDs on the light strip being used.
 
 **`LED_TYPE`**   -   Defines the type/brand of light strip being used.
 
