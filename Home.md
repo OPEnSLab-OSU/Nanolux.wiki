@@ -14,3 +14,5 @@ The following Wiki is a complete accounting of the software stack involved with 
 ### [Blender File](https://github.com/kalidasv/Nanolux/blob/main/nanolux.blend)
 
 ### [FBX File](https://github.com/kalidasv/Nanolux/blob/main/nanolux.fbx)
+
+### [STL File]()
