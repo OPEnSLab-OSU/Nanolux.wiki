@@ -15,4 +15,4 @@ The following Wiki is a complete accounting of the software stack involved with 
 
 ### [FBX File](https://github.com/kalidasv/Nanolux/blob/main/nanolux.fbx)
 
-### [STL File]()
+### [STL File](https://github.com/kalidasv/Nanolux/blob/main/nanolux.stl)
