@@ -53,3 +53,61 @@
 **`void spring_mass_3()`**  -  Simulates five masses on invisible springs. Each spring responds to a different range of pitches, much like a five-band split. The largest mass responds to the bassier end, and the smallest mass responds to high pitch notes. Each mass has a set color and set spring constant. 
 
 **`void classical()`**  -  Generates an abstract ambient pattern that is designed to work well with classical music. Color is determined by formant analysis, which is mapped to a pre-selected color palette (myPal determined by hue_gp).
+
+**`void pix_freq()`**  -  If a certain volume threshold is met, a pixel is generated on the strip at a position corresponding to the peak frequency. While the volume is below that threshold, the pixel slowly trails back to the start of the LED strip. 
+
+**`void math()`**  -  Generates an abstract pattern that is designed to pair well with math rock music. Uses red green and blue variables to determine colors, where each is determined by the values from each third chunk of the vReal array.
+
+**`void band_brightness()`**  -  Uses the band_split_bounce() function to generate a five band split, and maps that split to the light strip. The strip is broken into five chunks of different colors, where the volume of each band determines the brightness of each section of the LED strip.
+
+**`void advanced_bands()`**  -  Uses the band_split_bounce() function to generate a five band split, and maps that split to the light strip. The strip is broken into five chunks of different colors, where the volume of each band determines how much of each section is lit, and that portion will diminish over time if a certain volume threshold is not met.
+
+**`void basic_bands()`**  -  Uses the band_split_bounce() function to generate a five band split, and maps that split to the light strip. The strip is broken into five chunks of different colors, where the volume of each band determines how much of each section of the LED strip is lit.
+
+**`void eq()`**  -  Short and sweet function. Each pixel corresponds to a value from vReal, where the volume at each pitch determines the brightness of each pixel. Hue is locked in to a rainbow. 
+
+**`void show_drums()`**  -  Demonstrates the drum feature of the audio analysis code. If kick drums are detected, it adds red to the entire light strip. If a snare is detected, it adds green to two thirds of the LED strip. If a high hat is detected, it adds blue to a third of the strip. Then these colors are displayed.
+
+**`void show_formants()`**  -  Demonstrates the formant feature of the audio analysis code. Each of the three formant values are remapped to the red, green, and blue values (respectively) of the entire LED strip.
+
+**`void noisy()`**  -  Demonstrates the noisiness feature of the audio analysis code. When the sound is determined to be more noisy than periodic, the LED strip lights up red. When the sound is more periodic than noisy, the strip is blank.
+
+**`void formant_bands()`**  -  Demonstrates the formant feature of the audio analysis code. Each of the three formant values correspond to a third of the entire LED strip, where the individual formant values determine the hue of each third.
+
+**`void alt_drums()`**  -  Uses a much touchier analysis technique to perform drum analysis. Pulls some techniques directly from the Fast Fourier Transform (FFT) library.
+
+**`void formant_test()`**  -  A quick and dirty function to show that formant analysis was working. Similar to freq_hue_trail in behavior, but alternating every other pixel between the first two formants.
+
+**`void Fire2012WithPalette()`**  -  A pattern adapted from one of the FastLED demo files. Simulates a fire, where the brightness increases when there is more volume in the bassier end.
+
+**`void saturated_noise_hue_octaves()`**  -  Fills the light strip with a nice ambient mess of colors that shift slowly over time. Spikes in volume change the range of hues present on the strip.
+
+**`void saturated_noise_hue_shift()`**  -  Fills the light strip with a nice ambient mess of colors that shift slowly over time. Spikes in volume change the speed at which the colors shift.
+
+**`void saturated_noise_compression()`**  -  Follows all the same principles as the previous pattern, but with different variables.
+
+**`void groovy_noise()`**  -  Follows all the same principles as the previous pattern, but with different variables.
+
+**`void groovy_noise_hue_shift_change()`**  -  Follows all the same principles as the previous pattern, but with different variables.
+
+**`void sin_hue_trail()`**  -  Generates a point of light that moves along the strip with a sine wave motion. The color around the point is determined by fHue, and the color fades out slowly.
+
+**`void freq_hue_trail_mid()`**  -  Adapts the freq_hue_trail pattern so that the trail starts from the middle of the light strip and travels out in both directions at once.
+
+**`void freq_hue_trail_mid_blur()`**  -  Adapts the freq_hue_trail pattern so that the trail starts from the middle of the light strip and travels out in both directions at once. The added blur causes some nice color smoothing.
+
+**`void talking_hue()`**  -  Generates three clusters of lights, one in the middle, and two symmetric ones that travel out from the center and return. The distance from the center is determined by the detected volume. All clusters colors are determined by fHue, but the middle cluster uses fHue/2.
+
+**`void talking formants()`**  -  Similar to talking_hue(), but the cluster colors are determined by the three formant values as red, green, and blue intensities respectively.
+
+**`void talking_moving()`**  -  Similar to talking_hue(), but the center moves up and down the light strip according to sine wave motion.
+
+**`void bounce_back()`**  -  Similar to talking_moving(), but with two clusters of light instead of three, and some of the variables are set to different values.
+
+**`void glitch()`**  -  Creates two light clusters that move according to sine wave motion, but their speed is affected by the volume. One pulls its color from fHue, and the other pulls its color from the formant values.
+
+**`void glitch_talk()`**  -  Similar to talking_moving(), but the speed of the sine motion is sped up by spikes in volume.
+
+**`void glitch_sections()`**  -  Four light clusters that move according to sine motion that speeds up with spikes in volume. Color is determined by fHue.
+
+**`void volume_level_middle_bar_freq_hue_with_fade_and_blur()`**  -  The fHue value determines the color displayed, which starts from the middle of the LED strip and expands outwards based on the current volume detected. Includes a fade effect and a blur effect. 
