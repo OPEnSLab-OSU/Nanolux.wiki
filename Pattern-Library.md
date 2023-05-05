@@ -27,6 +27,9 @@
 
 **`vbrightness`** - An integer(`uint8_t`) that exists on a scale of 0-255 representing the volume rescaled to be used as a default brightness value based on volume.
 
+# Helper Functions
+
+**`beatsin16(accum88 beats_per_minute, uint16_t lowest=0, uint16_t highest=65535, uint32_t timebase=0, uint16_t phase_offset=0)`** - beatsin16 generates a 16-bit sine wave at a given BPM, that oscillates within a given range.
 
 # Global Functions
 
@@ -80,7 +83,7 @@
 
 **`void Fire2012WithPalette()`** - A pattern adapted from one of the FastLED demo files. Simulates a fire, where the brightness increases when there is more volume in the bassier end.
 
-**`void saturated_noise_hue_octaves()`** - Fills the light strip with a nice ambient mess of colors that shift slowly over time. Spikes in volume change the range of hues present on the strip.
+**`void saturated_noise_hue_octaves()`** - Fills the light strip with a nice ambient mess of colors that shift slowly over time. Spikes in volume change the range of hues present on the strip. This function uses beatsin16() to show movement in the LEDS. See above documentation for how beatsin16() works.
 
 **`void saturated_noise_hue_shift()`** - Fills the light strip with a nice ambient mess of colors that shift slowly over time. Spikes in volume change the speed at which the colors shift.
 
@@ -110,4 +113,4 @@
 
 **`void glitch_sections()`** - Four light clusters that move according to sine motion that speeds up with spikes in volume. Color is determined by fHue.
 
-**`void volume_level_middle_bar_freq_hue_with_fade_and_blur()`** - The fHue value determines the color displayed, which starts from the middle of the LED strip and expands outwards based on the current volume detected. Includes a fade effect and a blur effect. 
+**`void volume_level_middle_bar_freq_hue_with_fade_and_blur()`** - The fHue value determines the color displayed, which starts from the middle of the LED strip and expands outwards based on the current volume detected. Includes a fade effect and a blur effect. uint16_t 	[beatsin16](https://fastled.io/docs/3.1/group__lib8tion.html#gaa46e5de1c4c27833359e7a97a18c839b) ([accum88](https://fastled.io/docs/3.1/group__lib8tion.html#ga397f872082dbd788e04e8c6e443e563a) beats_per_minute, uint16_t lowest=0, uint16_t highest=65535, uint32_t timebase=0, uint16_t phase_offset=0)
