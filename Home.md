@@ -57,19 +57,19 @@ Requirements
 # Welcome to the Nanolux Wiki!
 
 ## Overview
-The following Wiki is a complete accounting of the software stack involved with building software on top of the Nanolux hardware. Each topic will explain an available component involved with the hardware if using the library file system currently marked: [jastLED_pcb_test_3](https://github.com/OPEnSLab-OSU/Nanolux/tree/main/jastLED_pcb_test_3).
+The following Wiki is a complete accounting of the software stack involved with building software on top of the Nanolux hardware. Each topic will explain an available component involved with the hardware if using the library file system currently marked: [main](https://github.com/OPEnSLab-OSU/Nanolux/tree/main/main).
 
 ## Available Topics
-### [Audio Analysis](https://github.com/kalidasv/Nanolux/wiki/Audio-Analysis)
-### [Custom Utility Functions](https://github.com/kalidasv/Nanolux/wiki/Utility-Functions)
-### [Pattern Library](https://github.com/kalidasv/Nanolux/wiki/Pattern-Library)
+### [Audio Analysis](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Audio-Analysis)
+### [Custom Utility Functions](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Utility-Functions)
+### [Pattern Library](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Pattern-Library)
 ### Web App
 
 ## 3D Housing Models
 
-### [Blender File](https://github.com/kalidasv/Nanolux/blob/main/nanolux.blend)
+### [Blender File](https://github.com/OPEnSLab-OSU/Nanolux/blob/main/nanolux.blend)
 
-### [FBX File](https://github.com/kalidasv/Nanolux/blob/main/nanolux.fbx)
+### [FBX File](https://github.com/OPEnSLab-OSU/Nanolux/blob/main/nanolux.fbx)
 
-### [STL File](https://github.com/kalidasv/Nanolux/blob/main/nanolux.stl)
+### [STL File](https://github.com/OPEnSLab-OSU/Nanolux/blob/main/nanolux.stl)
 
