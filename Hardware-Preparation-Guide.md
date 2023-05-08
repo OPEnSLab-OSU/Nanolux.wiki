@@ -65,6 +65,23 @@ Version 1.2 PCB is the official designed PCB for the AudioLux Project team. It i
 
 **Annotation: J1 and J6 are the same parts**
 
+# Modifications to the 1.2 PCB to use the WiFi radio
+In this version of the PCS  the AudioLux board uses pins A0 and A1 as inputs for the audio to be processed. These inputs belong to the ADC2 module of the ESP32. However, [ADC2 is used by the Wi-Fi module](https://www.espressif.com/sites/default/files/documentation/esp32_hardware_design_guidelines_en.pdf), so it is not available when WiFi is on.
+
+![bw1](https://user-images.githubusercontent.com/6352296/236751052-ae00a081-94d4-4929-9c34-6ba3a380d1cc.png)
+
+This means the PCB needs to be modified if we want to add Wi-Fi capabilities.  Pins A2-A4 are mapped to channels in the ADcC1 module and are free to use.  The modification is simple, but make sure to modify the board before soldering the ESP32 module.  All it takes is a couple of cuts on the top side, and two wires soldered on the bottom side.
+
+Using an X-Acto knife or similar, cut the traces indicated by the arrows. All it takes is a very small cut. Closest to the solder pad is easier. Check with a continuity meter to make sure the path is broken. About 1/64" wide is enough. Be gentle, it takes very little effort.
+
+![image](https://user-images.githubusercontent.com/6352296/236751585-1d9a608c-01c8-4118-8e50-aaf41d3f7b3c.png)
+
+On the bottom solder wires as indicated by the red lines. In this case, it is easier to do this after the components have been soldered.
+
+![image](https://user-images.githubusercontent.com/6352296/236751728-f0ea78ab-b7b2-495f-b21a-659da4d76118.png)
+
+
+
 # Soldering Tutorial
 
 After you finish the electronic components preparation stage, we can move on and start to solder. This section shows you how to solder the PCB, the basis, and the completed artifact.
@@ -92,21 +109,6 @@ The picture below shows the artifact. After you finish the soldering process, yo
 
 
 **You are done!**
-
-## Modifications to the 1.2 PCB to use the WiFi radio
-In this version of the PCS  the AudioLux board uses pins A0 and A1 as inputs for the audio to be processed. These inputs belong to the ADC2 module of the ESP32. However, [ADC2 is used by the Wi-Fi module](https://www.espressif.com/sites/default/files/documentation/esp32_hardware_design_guidelines_en.pdf), so it is not available when WiFi is on.
-
-![bw1](https://user-images.githubusercontent.com/6352296/236751052-ae00a081-94d4-4929-9c34-6ba3a380d1cc.png)
-
-This means the PCB needs to be modified if we want to add Wi-Fi capabilities.  Pins A2-A4 are mapped to channels in the ADcC1 module and are free to use.  The modification is simple, but make sure to modify the board before soldering the ESP32 module.  All it takes is a couple of cuts on the top side, and two wires soldered on the bottom side.
-
-Using an X-Acto knife or similar, cut the traces indicated by the arrows. All it takes is a very small cut. Closest to the solder pad is easier. Check with a continuity meter to make sure the path is broken. About 1/64" wide is enough. Be gentle, it takes very little effort.
-
-![image](https://user-images.githubusercontent.com/6352296/236751585-1d9a608c-01c8-4118-8e50-aaf41d3f7b3c.png)
-
-On the bottom solder wires as indicated by the red lines. In this case, it is easier to do this after the components have been soldered.
-
-![image](https://user-images.githubusercontent.com/6352296/236751728-f0ea78ab-b7b2-495f-b21a-659da4d76118.png)
 
 
 **Start to test it!**
