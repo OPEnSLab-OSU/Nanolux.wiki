@@ -67,9 +67,9 @@ The following Wiki is a complete accounting of the software stack involved with 
 
 ## 3D Housing Models
 
-### [Blender File](https://github.com/OPEnSLab-OSU/Nanolux/blob/main/nanolux.blend)
+### [Blender File](https://github.com/kalidasv/Nanolux/blob/main/nanolux.blend)
 
-### [FBX File](https://github.com/OPEnSLab-OSU/Nanolux/blob/main/nanolux.fbx)
+### [FBX File](https://github.com/kalidasv/Nanolux/blob/main/nanolux.fbx)
 
-### [STL File](https://github.com/OPEnSLab-OSU/Nanolux/blob/main/nanolux.stl)
+### [STL File](https://github.com/kalidasv/Nanolux/blob/main/nanolux.stl)
 
