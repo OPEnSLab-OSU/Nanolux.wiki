@@ -15,6 +15,11 @@ Here is the schematic for the AudioLux Project design. J5 is one source of audio
 ## Version 1.2 PCB
 Version 1.2 PCB is the official designed PCB for the AudioLux Project team. It is the key part of the circuit integration. Generally, PCB manufacturers need the compressed CAMOputs of the PCB layout to be uploaded onto their website. Below, there are some step-by-step stages to follow for ordering one set of Version 1.2 PCB from the PCB manufacturer online.
 
+---
+> **Note**
+> Before soldering any components, make sure to [read the section](#modifications-to-the-12-PCB-to-use-the-WiFi-radio) about modifications required to this PCB to enable use of the WiFi radio.
+---
+
 ### Step 1: Open the "Vesrion1.2.brd" file from the downloaded Eagle CAD and click the "CAM Processor"
 
 ![d1](https://user-images.githubusercontent.com/45375517/168647243-0548a7ce-07d1-424b-ac78-7e62304d7b32.png)
