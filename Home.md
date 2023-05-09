@@ -63,7 +63,7 @@ The following Wiki is a complete accounting of the software stack involved with 
 ### [Audio Analysis](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Audio-Analysis)
 ### [Custom Utility Functions](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Utility-Functions)
 ### [Pattern Library](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Pattern-Library)
-### [Web App](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Setting-up-the-file-system-for-the-Web-App)
+### [Web App](https://github.com/OPEnSLab-OSU/Nanolux/wiki/The-Web-App)
 
 ## 3D Housing Models
 
