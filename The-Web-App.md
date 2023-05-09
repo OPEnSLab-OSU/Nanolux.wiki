@@ -1,6 +1,6 @@
 # AudioLux WebApp
 
-Presents a graphical user interface allowing the configuration of the device. The application is served by a web server in the firmware. Once running, the application will communicate with the embedded server through an API.
+The web app presents a graphical user interface allowing the configuration of the device. The application is served by a web server in the firmware. Once running, the application will communicate with the embedded server through an API.
 
 ## Architecture
 
