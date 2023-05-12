@@ -29,7 +29,9 @@
 
 # Helper Functions
 
-**`beatsin16(accum88 beats_per_minute, uint16_t lowest=0, uint16_t highest=65535, uint32_t timebase=0, uint16_t phase_offset=0)`** - beatsin16 generates a 16-bit sine wave at a given BPM, that oscillates within a given range.
+**`beatsin16(accum88 beats_per_minute, uint16_t lowest=0, uint16_t highest=65535, uint32_t timebase=0, uint16_t phase_offset=0)`** - beatsin16 generates a 16-bit sine wave at a given BPM, that oscillates within a given range. The first parameter is pretty self explanatory, it is the bpm of the sin wave moving back and forth on the strip. The higher the number means a faster sin wave. A glitch effect can be achieved by changing the bpm parameter based on some mapped value like Volume. The next two parameters control the bounds of the sin wave. The third parameter is set to 65535 because beatsin16 goes from 0 to the max value of 16 bit integers which is 65535. The last parameter changes where the sin beat starts. Can also have a glitch effect if it is set to change based on some mapped value like Volume.
+
+**`void fill_noise16 (CRGB *leds, int num_leds, uint8_t octaves, uint16_t x, int scale, uint8_t hue_octaves, uint16_t hue_x, int hue_scale, uint16_t time, uint8_t hue_shift=0)`**
 
 # Global Functions
 
@@ -81,7 +83,7 @@
 
 **`void formant_test()`** - A quick and dirty function to show that formant analysis was working. Similar to freq_hue_trail in behavior, but alternating every other pixel between the first two formants.
 
-**`void Fire2012WithPalette()`** - A pattern adapted from one of the FastLED demo files. Simulates a fire, where the brightness increases when there is more volume in the bassier end.
+**`void Fire2012WithPalette()`** - A pattern adapted from one of the FastLED demo files. Simulates a fire, where the brightness increases when there is more volume in the bassier end. SPARKING and COOLING values can be adjusted to achieve desired effect.
 
 **`void saturated_noise_hue_octaves()`** - Fills the light strip with a nice ambient mess of colors that shift slowly over time. Spikes in volume change the range of hues present on the strip. This function uses beatsin16() to show movement in the LEDS. See above documentation for how beatsin16() works.
 
@@ -113,4 +115,4 @@
 
 **`void glitch_sections()`** - Four light clusters that move according to sine motion that speeds up with spikes in volume. Color is determined by fHue.
 
-**`void volume_level_middle_bar_freq_hue_with_fade_and_blur()`** - The fHue value determines the color displayed, which starts from the middle of the LED strip and expands outwards based on the current volume detected. Includes a fade effect and a blur effect. uint16_t 	[beatsin16](https://fastled.io/docs/3.1/group__lib8tion.html#gaa46e5de1c4c27833359e7a97a18c839b) ([accum88](https://fastled.io/docs/3.1/group__lib8tion.html#ga397f872082dbd788e04e8c6e443e563a) beats_per_minute, uint16_t lowest=0, uint16_t highest=65535, uint32_t timebase=0, uint16_t phase_offset=0)
+**`void volume_level_middle_bar_freq_hue_with_fade_and_blur()`** - The fHue value determines the color displayed, which starts from the middle of the LED strip and expands outwards based on the current volume detected. Includes a fade effect and a blur effect. uint16_t 	[beatsin16](https://fastled.io/docs/3.1/group__lib8tion.html#gaa46e5de1c4c27833359e7a97a18c839b) ([accum88](https://fastled.io/docs/3.1/group__lib8tion.html#ga397f872082dbd788e04e8c6e443e563a) beats_per_minute, uint16_t lowest=0, uint16_t highest=65535, uint32_t timebase=0, uint16_t phase_offset=0)void 	fill_noise16 ([CRGB](https://fastled.io/docs/3.1/struct_c_r_g_b.html) *leds, int num_leds, uint8_t octaves, uint16_t x, int scale, uint8_t hue_octaves, uint16_t hue_x, int hue_scale, uint16_t time, uint8_t hue_shift=0)
