@@ -33,7 +33,7 @@
 
 **`void fill_noise16 (CRGB *leds, int num_leds, uint8_t octaves, uint16_t x, int scale, uint8_t hue_octaves, uint16_t hue_x, int hue_scale, uint16_t time, uint8_t hue_shift=0)`** Fills the light strip with colorful noise.
 
-**`blur1d (CRGB *leds, uint16_t numLeds, fract8 blur_amount)`** Adds blur effect to LEDS to smooth out the coloring. LED colors take into account nearby LED colors and blends them together so the lights don't look as blocky.  
+**`void blur1d (CRGB *leds, uint16_t numLeds, fract8 blur_amount)`** Adds blur effect to LEDS to smooth out the coloring. LED colors take into account nearby LED colors and blends them together so the lights don't look as blocky.  
 # Global Functions
 
 **`void nextPattern()`** - Increments the gCurrentPatternNumber variable. This value determines which pattern is selected from the pattern function list.
