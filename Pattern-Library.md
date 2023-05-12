@@ -29,10 +29,11 @@
 
 # Helper Functions
 
-**`beatsin16(accum88 beats_per_minute, uint16_t lowest=0, uint16_t highest=65535, uint32_t timebase=0, uint16_t phase_offset=0)`** - beatsin16 generates a 16-bit sine wave at a given BPM, that oscillates within a given range. The first parameter is pretty self explanatory, it is the bpm of the sin wave moving back and forth on the strip. The higher the number means a faster sin wave. A glitch effect can be achieved by changing the bpm parameter based on some mapped value like Volume. The next two parameters control the bounds of the sin wave. The third parameter is set to 65535 because beatsin16 goes from 0 to the max value of 16 bit integers which is 65535. The last parameter changes where the sin beat starts. Can also have a glitch effect if it is set to change based on some mapped value like Volume.
+**`void uint16_t beatsin16(accum88 beats_per_minute, uint16_t lowest=0, uint16_t highest=65535, uint32_t timebase=0, uint16_t phase_offset=0)`** - beatsin16 generates a 16-bit sine wave at a given BPM, that oscillates within a given range. The first parameter is pretty self explanatory, it is the bpm of the sin wave moving back and forth on the strip. The higher the number means a faster sin wave. A glitch effect can be achieved by changing the bpm parameter based on some mapped value like Volume. The next two parameters control the bounds of the sin wave. The third parameter is set to 65535 because beatsin16 returns a 16 bit integer which has a max value of 65535. The last parameter changes where the sin beat starts. Can also have a glitch effect if it is set to change based on some mapped value like Volume.
 
 **`void fill_noise16 (CRGB *leds, int num_leds, uint8_t octaves, uint16_t x, int scale, uint8_t hue_octaves, uint16_t hue_x, int hue_scale, uint16_t time, uint8_t hue_shift=0)`**
 
+blur1d (CRGB *leds, uint16_t numLeds, fract8 blur_amount)
 # Global Functions
 
 **`void nextPattern()`** - Increments the gCurrentPatternNumber variable. This value determines which pattern is selected from the pattern function list.
@@ -85,17 +86,17 @@
 
 **`void Fire2012WithPalette()`** - A pattern adapted from one of the FastLED demo files. Simulates a fire, where the brightness increases when there is more volume in the bassier end. SPARKING and COOLING values can be adjusted to achieve desired effect.
 
-**`void saturated_noise_hue_octaves()`** - Fills the light strip with a nice ambient mess of colors that shift slowly over time. Spikes in volume change the range of hues present on the strip. This function uses beatsin16() to show movement in the LEDS. See above documentation for how beatsin16() works.
+**`void saturated_noise_hue_octaves()`** - Fills the light strip with a nice ambient mess of colors that shift slowly over time. Spikes in volume change the range of hues present on the strip. This function remaps the volume variable and uses it as the hue_octaves parameter in fill_noise16(). Uses blur.
 
-**`void saturated_noise_hue_shift()`** - Fills the light strip with a nice ambient mess of colors that shift slowly over time. Spikes in volume change the speed at which the colors shift.
+**`void saturated_noise_hue_shift()`** - Fills the light strip with a nice ambient mess of colors that shift slowly over time. Spikes in volume change the speed at which the colors shift. This function remaps the volume variable and uses it as the octaves and hue_shift parameters in fill_noise16(). Uses blur.
 
-**`void saturated_noise_compression()`** - Follows all the same principles as the previous pattern, but with different variables.
+**`void saturated_noise_compression()`** - Follows all the same principles as the previous pattern, but  remaps the volume variable and uses it as the hue_x parameter in fill_noise16(). 
 
-**`void groovy_noise()`** - Follows all the same principles as the previous pattern, but with different variables.
+**`void groovy_noise()`** - A cool fluctuating pattern that changes color in waves of greens, yellows, purples and blue. Uses fill_noise16() and blur.
 
-**`void groovy_noise_hue_shift_change()`** - Follows all the same principles as the previous pattern, but with different variables.
+**`void groovy_noise_hue_shift_change()`** - Follows all the same principles as the previous pattern, but it remaps the volume variable and uses it as the hue_shift and hue_x parameters in fill_noise16(). Uses blur.
 
-**`void sin_hue_trail()`** - Generates a point of light that moves along the strip with a sine wave motion. The color around the point is determined by fHue, and the color fades out slowly.
+**`void sin_hue_trail()`** - Generates a point of light that moves along the strip with a sine wave motion. The current LED that the sin wave is on is colored by fHue, and the color fades out slowly.
 
 **`void freq_hue_trail_mid()`** - Adapts the freq_hue_trail pattern so that the trail starts from the middle of the light strip and travels out in both directions at once.
 
@@ -111,8 +112,10 @@
 
 **`void glitch()`** - Creates two light clusters that move according to sine wave motion, but their speed is affected by the volume. One pulls its color from fHue, and the other pulls its color from the formant values.
 
-**`void glitch_talk()`** - Similar to talking_moving(), but the speed of the sine motion is sped up by spikes in volume.
+**`void glitch_talk()`** - Combined glitch() and talking_moving().
 
-**`void glitch_sections()`** - Four light clusters that move according to sine motion that speeds up with spikes in volume. Color is determined by fHue.
+**`void glitch_sections()`** - Four separate sin wave light clusters. Sin waves speed up with spikes in volume. Color is determined by fHue.
 
-**`void volume_level_middle_bar_freq_hue_with_fade_and_blur()`** - The fHue value determines the color displayed, which starts from the middle of the LED strip and expands outwards based on the current volume detected. Includes a fade effect and a blur effect. uint16_t 	[beatsin16](https://fastled.io/docs/3.1/group__lib8tion.html#gaa46e5de1c4c27833359e7a97a18c839b) ([accum88](https://fastled.io/docs/3.1/group__lib8tion.html#ga397f872082dbd788e04e8c6e443e563a) beats_per_minute, uint16_t lowest=0, uint16_t highest=65535, uint32_t timebase=0, uint16_t phase_offset=0)void 	fill_noise16 ([CRGB](https://fastled.io/docs/3.1/struct_c_r_g_b.html) *leds, int num_leds, uint8_t octaves, uint16_t x, int scale, uint8_t hue_octaves, uint16_t hue_x, int hue_scale, uint16_t time, uint8_t hue_shift=0)
+**`void volume_level_middle_bar_freq_hue_with_fade_and_blur()`** - The fHue value determines the color displayed, which starts from the middle of the LED strip and expands outwards based on the current volume detected. Includes a fade effect and a blur effect. 
+
+uint16_t 	[beatsin16](https://fastled.io/docs/3.1/group__lib8tion.html#gaa46e5de1c4c27833359e7a97a18c839b) ([accum88](https://fastled.io/docs/3.1/group__lib8tion.html#ga397f872082dbd788e04e8c6e443e563a) beats_per_minute, uint16_t lowest=0, uint16_t highest=65535, uint32_t timebase=0, uint16_t phase_offset=0)void 	fill_noise16 ([CRGB](https://fastled.io/docs/3.1/struct_c_r_g_b.html) *leds, int num_leds, uint8_t octaves, uint16_t x, int scale, uint8_t hue_octaves, uint16_t hue_x, int hue_scale, uint16_t time, uint8_t hue_shift=0)
