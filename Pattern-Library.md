@@ -52,7 +52,7 @@
 
 **`void blank()`** - Sets the LED strip to blank.
 
-**`void spring_mass_1()`** - Simulates a mass on an invisible spring. The color is determined by fHue, and the amplitude of the movement of the mass is determined by the volume. Uses a cosine wave to emulate the correct simple harmonic motion with physics principles. Oscillation rate is constant.
+**`void spring_mass_1()`** - Simulates a mass on an invisible spring. The color is determined by fHue, and the amplitude of the movement of the mass is determined by the volume. Uses a cosine wave to emulate the correct simple harmonic motion with physics principles. Oscillation rate is constant. Here are some relevant variables:
 
 **int mass_radius** - determines the size of the spring mass, in pixels.
 
@@ -60,13 +60,13 @@
 
 **int spring_constant** - the amount of resistance the spring force applies. Default value of 5, but there's no limit.
 
-**`void spring_mass_2()`** - Simulates a mass on an invisible spring. The color is determined by fHue, and the spring constant is determined by the pitch, so higher pitch input will cause faster oscillations. Uses a cosine wave to emulate the correct simple harmonic motion with physics principles.
+**`void spring_mass_2()`** - Simulates a mass on an invisible spring. The color is determined by fHue, and the spring constant is determined by the pitch, so higher pitch input will cause faster oscillations. Uses a cosine wave to emulate the correct simple harmonic motion with physics principles. Here are some relevant variables:
 
 **int mass_radius** - determines the size of the spring mass, in pixels.
 
 **double spring_constant** - the amount of resistance the spring force applies. Value is determined by average fhue over the last 10 samples, always between 0 and 1, but this can be tweaked.
 
-**`void spring_mass_3()`** - Simulates five masses on invisible springs. Each spring responds to a different range of pitches, much like a five-band split. The largest mass responds to the bassier end, and the smallest mass responds to high pitch notes. Each mass has a set color and set spring constant. 
+**`void spring_mass_3()`** - Simulates five masses on invisible springs. Each spring responds to a different range of pitches, much like a five-band split. The largest mass responds to the bassier end, and the smallest mass responds to high pitch notes. Each mass has a set color and set spring constant. Here are some relevant variables:
 
 **int mass_radiuses[5]** - determine the size of the spring mass, in pixels.
 
