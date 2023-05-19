@@ -42,13 +42,20 @@
 
 **`void setColorHSV(CRGB* leds, byte h, byte s, byte v)`** - A helper function that uses FastLED to set all LEDs in the strip to the same color. Arguments are leds, which should pass in the array representing the LED strip, h for Hue, s for Saturation, and v for Value (brightness).
 
-**`void freq_hue_vol_brightness()`** - Sets the entire LED strip to a single color based on the current fHue value, where brightness is determined by volume via the vbrightness variable.
+**`void freq_hue_vol_brightness()`** - Sets the entire LED strip to a single color based on the current pitch. Relevant variables:
+* int fHue - generated in audio analysis, will be a value from 0-255. Determined by peak frequency.
+* int vbrightness - generated in audio analysis, will be a value from 0-100. Determined by volume.
 
 **`void freq_confetti_vol_brightness()`** - Generates 'confetti' on the LED strip. The colors are based on the fHue value with slight random variance, where brightness and confetti density are both determined by volume via the vbrightness variable.
+* int fHue - generated in audio analysis, will be a value from 0-255. Determined by peak frequency.
+* int vbrightness - generated in audio analysis, will be a value from 0-100. Determined by volume.
 
 **`void volume_level_middle_bar_freq_hue()`** - Generates stereo output on the LED strip. The colors are based on the fHue value, and the number of LEDs lit is determined by the volume from a given input source. The lights start in the middle and expand outwards.
+* int fHue - generated in audio analysis, will be a value from 0-255. Determined by peak frequency.
 
 **`void freq_hue_trail()`** - Outputs a steady moving stream of lights where each pixel correlates to a previous fHue value. Visually tracks pitch over time, with brightness determined by volume.
+* int fHue - generated in audio analysis, will be a value from 0-255. Determined by peak frequency.
+* int vbrightness - generated in audio analysis, will be a value from 0-100. Determined by volume.
 
 **`void blank()`** - Sets the LED strip to blank.
 
