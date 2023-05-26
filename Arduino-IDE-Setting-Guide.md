@@ -99,8 +99,7 @@ The firmware runs an embedded Web Server. This server depends on the following t
 To install these libraries, download their zip files. For each of the files:
 1. Decompress it.
 2. Go inside the folder. There will be another folder with the same name.
-3. Rename the internal folder removing the '-master' suffix.
-4. Copy the renamed internal folder to `libraries` folder of the Arduino IDE Sketchbook location. The location can be found in the IDE preferences.
+3. Copy the internal folder to `libraries` folder of the Arduino IDE Sketchbook location. The location can be found in the IDE preferences.
 
 ![image](https://github.com/OPEnSLab-OSU/Nanolux/assets/6352296/8d5cc333-9fd8-4618-a8e5-38993d2a8c8c)
 
