@@ -45,7 +45,7 @@ The Web App is separate from the firmware that runs on the AudioLux device. Once
 The web is built for deployment using the `npm run build` command, as mentioned above. Once done, the app files will be in a `build` directory of the Web App folder. The following files and folders must be copied to the device:
 
  - The `assets` folder and its contents.
- - All the `.js` and `.json` files.
+ - All the `.html`, `.js`, and `.json` files.
  - All the `.css` files.
 
 Do _not_ copy the map files. Do _not_ copy the ssr-build folder.
