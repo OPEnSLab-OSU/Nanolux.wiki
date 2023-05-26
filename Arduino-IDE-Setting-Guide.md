@@ -7,10 +7,11 @@ The only requirement is that you have a Java runtime environment already install
 
 ## Download the software
 To download the IDE for your operating system, 
-go to https://www.arduino.cc/en/Main/Software
+go to https://www.arduino.cc/en/Main/Software.
+
 <img width="949" alt="Screen Shot 2022-05-09 at 15 56 21" src="https://user-images.githubusercontent.com/46466611/167511809-1b24648d-1f92-4a2d-988e-ba86803504f9.png">.
 
-On the download page, scroll to find the latest available version, and click on the download file link that matches your operating system. For Windows, I prefer the ZIP file option.
+On the download page, scroll to find the latest available version, and click on the download file link that matches your operating system. For Windows, I prefer the ZIP file option. NOTE: Arduino 2.x does not seem to work well with some of the libraries used. So stick to the latest 1.x release. 
 
 Allow some time for the download to complete. Then, look for the installation file in your download folder, “~/Downloads” for the Mac and “Downloads” on Windows. Or the specific location that you set on your computer.
 
@@ -57,7 +58,9 @@ Blink's sketches will appear. Now, all you need to know is that this little prog
 
 Before you upload this .ino to your board, you need to select the board model because the different boards will have different models, you have to change the LED pin name if needed.
 
-In general, we use the ESP32 for Audiolux, so first, you should download the ESP32 board into your Arduino IDE.
+In general, we use the ESP32 for Audiolux, so first, you should download the ESP32 board into your Arduino IDE.  
+
+NOTE: when using the serial monitor, make sure to set it to 115200 baud.
 
 ## Installing ESP32 Add-on in Arduino IDE
 
