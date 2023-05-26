@@ -103,6 +103,8 @@ To install these libraries, download their zip files. For each of the files:
 
 ![image](https://github.com/OPEnSLab-OSU/Nanolux/assets/6352296/8d5cc333-9fd8-4618-a8e5-38993d2a8c8c)
 
+Two other libraries can be installed using the Library Manager:
+ - ArduinoJson 6.20.1
 
 
 
