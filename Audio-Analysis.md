@@ -101,6 +101,10 @@ void formant_call() {
 }
 ```
 
+How it works:
+
+It iterates through all of the SAMPLES in chunks (currently chunksize=5) and calculates the first three biggest amounts of data per chunk indicating the largest densities. Formants are made from the more overall dominant frequencies so this works brilliantly, but could use some throttling whenever there is a sudden [attack](https://www.sweetwater.com/insync/attack/) in the signal. This is the ideal method as it will ensure fewer outliers and is efficient.
+
 
 **`double* band_split_bounce()`**   -   Calculates and returns an array of five band split. If invoking this function, make sure to delete the array you create at the end.
 For example:
