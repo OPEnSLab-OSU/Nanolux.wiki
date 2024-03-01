@@ -119,5 +119,10 @@ The plugin will initialize the storage area and upload the files.
 ![image](https://user-images.githubusercontent.com/6352296/205781981-0bcc6f6d-ec09-4399-8fb0-f404f7d7e107.png)
 
 
+By following these steps, you can successfully build the AudioLux WebApp, deploy it to the device, and set up the file system for storing the application files.
+
+
+
+
 
 
