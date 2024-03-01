@@ -1,5 +1,20 @@
 # **Globally Defined**
 
+#### **FastLED:**
+**`NUM_LEDS`** - 
+
+**`DATA_PIN`** - 
+
+**`CLK_PIN`** - 
+
+**`LED_TYPE`** - 
+
+**`COLOR_ORDER`** - 
+**``** - 
+**``** - 
+**``** - 
+
+
 **`SAMPLES`**   -   An integer(`int`) of samples captured by the microphone which corresponds to the amount of data points captured every iteration by the Nanolux hardware. Must be some power of 2 between 128-1024.
 
 **`SAMPLING_FREQUENCY`**   -   An integer(`int`) representing the rate at which the Nanolux hardware captures the data. It currently must be less than or equal to **10000** because of the current hardware's support for Analog-to-Digital conversion rate.
