@@ -1,6 +1,7 @@
 # **Globally Defined**
 
-#### **FastLED:**
+### **FastLED:**
+
 **`NUM_LEDS`** - 
 
 **`DATA_PIN`** - 
@@ -10,16 +11,24 @@
 **`LED_TYPE`** - 
 
 **`COLOR_ORDER`** - 
-**``** - 
-**``** - 
-**``** - 
 
+**`MAX_BRIGHTNESS`** - 
+
+**`FRAMES_PER_SECOND`** - 
+
+### **ArduinoFFT:**
 
 **`SAMPLES`**   -   An integer(`int`) of samples captured by the microphone which corresponds to the amount of data points captured every iteration by the Nanolux hardware. Must be some power of 2 between 128-1024.
 
 **`SAMPLING_FREQUENCY`**   -   An integer(`int`) representing the rate at which the Nanolux hardware captures the data. It currently must be less than or equal to **10000** because of the current hardware's support for Analog-to-Digital conversion rate.
 
 **`ANALOG_PIN`**   -   A specific definition of the IO pin which accepts input from the Nanolux hardware. 
+
+**`STRIP_SPLITTING`** - 
+
+**`Z_LAYERING`** - 
+
+**`BUTTON_PIN`** - 
 
 **`NOISE_GATE_THRESH`**   -   An integer(`int`) which represents the volume threshold in decibels the unit must reach to accept values. The volume being captured must be louder than this value to be valid. Just a basic threshold to be used as a [NOISE GATE](https://en.wikipedia.org/wiki/Noise_gate)
 
@@ -30,6 +39,16 @@
 **`MAX_VOLUME`**   -   An integer(`int`) which defines the maximum volume the hardware unit may capture.
 
 **`MIN_VOLUME`**   -   An integer(`int`) which defines the minimum volume the hardware unit may capture. This is in contrast with the NOISE_GATE_THRESH which defines at the software level the minimum volume.
+
+**`SER_DELTA`** - 
+
+**`SER_NORMAL`** - 
+
+**`COOLING`** - 
+
+**`SPARKING`** - 
+
+**`RESET_TIME`** - 
 
 # **Basic Globally Available**
 
