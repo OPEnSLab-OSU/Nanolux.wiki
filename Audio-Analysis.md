@@ -66,9 +66,19 @@
 
 **`maxDelt`**   -   A decimal `double` that is the biggest change in frequency between the last frame and the current frame.
 
+**`button_pressed`** - 
+
 **`sampling_period_us`**   -   An unsigned integer `int` that is used as a utility value to ensures the sampling rate samples on a consistent period.
 
 **`microseconds`**   -   An unsigned decimal `long` that is the current time. This value overflows around 70 minutes.
+
+**`F0arr[20]`** - 
+
+**`F1arr[20]`** - 
+
+**`F2arr[20]`** - 
+
+**`formant_pose`** - 
 
 **`myTime`**   -   An unsigned decimal `long` that is the current time. This value is more reliable than microseconds, but does not inherently correlate to the sampling frequency.
 
