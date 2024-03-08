@@ -2,13 +2,13 @@
 
 **`NUM_LEDS`** - Defines the number of LEDs on the light strip being used.
 
-**`LED_TYPE`** - Defines the type/brand of light strip being used.
+**`LED_TYPE`** -  A designation for the type of LED chipset (SK9822 in this case) been used. This parameter needs to be passed in addLeds () in FastLED library.
 
-**`COLOR_ORDER`** - Defines the order in which the light strip represents colors, FastLED functions still use RGB.
+**`COLOR_ORDER`** - This parameter specifies the order in which the color components are sent to each LED. This parameter needs to be passed in addLeds () in FastLED library.
 
-**`MAX_BRIGHTNESS`** - Defines the maximum brightness the strip can be (power of 2 - 1).
+**`MAX_BRIGHTNESS`** - An integer (int) which defines the maximum brightness value that map your volume level to. 0 is minimum brightness value for the brightness level.
 
-**`FRAMES_PER_SECOND`** - Defines how fast the light strip will update.
+**`FRAMES_PER_SECOND`** - An integer (int) that represents the desired frame rate for the LED animation. Used in delay() in FastLED library.
 
 **`COOLING`** - Defines the cooling factor of the fire pattern.
 
