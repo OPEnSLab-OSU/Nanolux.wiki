@@ -2,19 +2,9 @@
 
 ### **-Library FastLED:** 
 
-**`NUM_LEDS`** - An integer (`int`) of number of LEDs in the strip. 
-
 **`DATA_PIN`** - A integer (`int`) of pin parameter that specifies on your microcontroller to which the data line of the LED strip is connected. This pin will be used to send data to the LEDs. This parameter needs to be passed in `addLeds ()` in `FastLED` library.
 
 **`CLK_PIN`** - A integer (`int`) of pin parameter that specifies on your microcontroller to which the clock line of the LED strip is connected. This parameter needs to be passed in `addLeds ()` in `FastLED` library.
-
-**`LED_TYPE`** - A designation for the type of LED chipset (SK9822 in this case) been used. This parameter needs to be passed in `addLeds ()` in `FastLED` library.
-
-**`COLOR_ORDER`** - This parameter specifies the order in which the color components are sent to each LED. This parameter needs to be passed in `addLeds ()` in `FastLED` library.
-
-**`MAX_BRIGHTNESS`** - An integer (`int`) which defines the maximum brightness value that map your volume level to. 0 is minimum brightness value  for the brightness level.
-
-**`FRAMES_PER_SECOND`** - An integer (`int`) that represents the desired frame rate for the LED animation. Used in `delay()` in FastLED library.
 
 ### **-Library ArduinoFFT:**
 
@@ -43,10 +33,6 @@
 **`SER_DELTA`** - 
 
 **`SER_NORMAL`** - 
-
-**`COOLING`** - 
-
-**`SPARKING`** - 
 
 **`RESET_TIME`** - 
 
