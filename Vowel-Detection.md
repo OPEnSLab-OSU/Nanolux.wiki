@@ -1,6 +1,6 @@
 ## Background
 
-To provide some context, vReal consists of 128 samples, with indices 0, 1, and 127 containing garbage data (extremely large values). The values in vReal don't begin at 0 and show fluctuations even when there's no audio input. Therefore, a threshold variable is used to set the garbage data to 0.
+To provide some context, vReal consists of 128 samples, with indices 0, 1, and 127 containing garbage data (extremely large values). The values in vReal don't begin at 0 and show fluctuations even when there's no audio input. Therefore, a threshold variable is used in vowel detection to set the garbage data to 0.
 
 ## Key Functions:
 
