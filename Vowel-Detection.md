@@ -53,4 +53,4 @@ Any peaks with a 1.0 peak/correlation should be posted or updated in green on th
 
 ## Future Additions:
 
-If you increase the size of the vReal array, there might be less overlap in formant peaks, which would allow for more accurate vowel detection.
+If you increase the size/samples of the vReal array, there might be less overlap in formant peaks, which would allow for more accurate vowel detection.
