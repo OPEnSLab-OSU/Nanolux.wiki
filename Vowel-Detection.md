@@ -47,6 +47,6 @@ To test for peaks, input keywords into the text-to-speech AI below and then play
 
 [Text to Speech Link](https://www.naturalreaders.com/online/)
 
-Any peaks with a 1.0 peak/correlation should be posted or updated in green on the vowel spreadsheet below. Subpeaks, currently classified as peaks above 0.6, should be marked in yellow. However, note that subpeaks can sometimes be unreliable. Generally, you should focus on subpeaks only if there is overlap between vowel peaks, which ~unfortunately~ is often the case.
+Any peaks with a 1.0 peak/correlation should be posted or updated in green on the vowel spreadsheet below. Subpeaks, currently classified as peaks above 0.6, should be marked in yellow. However, note that subpeaks can sometimes be unreliable. Generally, you should focus on subpeaks only if there is overlap between vowel peaks, which unfortunately is often the case.
 
 [Sheets Link](https://docs.google.com/spreadsheets/d/14N5ZIMQ0tQqihLd3d1X2WRrI4lgyS5eUrcWnu_BtHkE/edit?usp=sharing)
