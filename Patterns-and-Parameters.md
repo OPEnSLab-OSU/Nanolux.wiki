@@ -1,4 +1,96 @@
-# Globally Defined
+## File Structure
+Functions related to patterns in Nanolux is located in several files
+- Patterns.cpp, patterns.h
+- Globals.h
+- Storage.h
+
+Patterns.cpp, patterns.h hold each individual patterns and how they create patterns using different variables, also within this file are getFhue and getVbrightness which are variables used within those individual pattern functions.
+Globals.h holds the global variables which are related to audio analysis and also patterns. Inside Globals.h is the struct Pattern for each pattern and where you are able to modify the pattern array.
+
+Functions within these files are called in main.ino.  
+
+## Loading Patterns
+
+First it checks which mode is active in Pattern_Data (loaded_pattern.mode), there are two different modes to run patterns 
+- Strip Splitting Mode : Mode to run up to 4 different patterns on the same strip, each pattern will get an equal size depending on the length of strip. By default, if there is only one pattern loaded, it will call run_strip_splitting(), and run strip splitting mode with 1 pattern, using the whole length of the strip.
+- Z-layering : Mode to run up to two patterns on top of each other utilizing a variable (Alpha) to alter the transparency of between the pattern on top and bottom. Within run_pattern_layering(), there is a check if there is only 1 pattern loaded it will use run_strip_splitting with 1 pattern.
+
+Both modes call process_patterns which then loads the patterns index in MainPattern Array.
+
+Finally, post processing effects such as direction and smoothing are applied.
+
+## Structures
+
+### Pattern Struct
+Describes a pattern by name, whether it will be presented to the user in the
+web application and the function that implements the pattern.
+
+typedef struct Pattern{
+  int index;
+  const char *pattern_name;
+  bool enabled;
+  void (*pattern_handler)(Pattern_History *, int, Subpattern_Data *);
+};
+
+Int index is the pattern index to be referenced
+Boolean sets if its visible to the user to the WebApp
+Pattern handler accesses the Pattern function, along with its Pattern_History and Subpattern_Data struct for that specific pattern
+
+The array mainPattern holds the array of all Pattern structs of all available patterns.
+Pattern mainPatterns[]{
+    { 0, "None", true, blank},
+    { 1, "Pixel Frequency", true, pix_freq},
+    { 2, "Confetti", true, confetti},
+    { 3, "Hue Trail", true, hue_trail},
+    ….
+    { 11, "Rain Drop", true, random_raindrop}
+}
+
+### Strip Data, Pattern Data and Pattern Histories
+Strip_Data struct contains the Pattern_Data structs (up to 4, as 4 different patterns can be displayed on a single strip at one time). Holds variable strip configuration data..
+
+typedef struct Strip_Data{
+
+  uint8_t alpha = 0;
+  uint8_t noise_thresh = 0;
+  uint8_t mode = 0;
+  uint8_t subpattern_count = 1;
+  Subpattern_Data subpattern[PATTERN_LIMIT];
+
+};
+
+alpha = Transparency (for Z layering), how transparent the top pattern is in Z layering.
+noise_thresh, minimum noise floor to consider as audio.          
+mode determines between Z layering and strip splitting
+subpattern_count  is the count of loaded patterns
+
+
+typedef struct Pattern_Data{
+
+  uint8_t idx = 0;
+  uint8_t brightness = 255;
+  uint8_t smoothing = 0;
+  uint8_t minhue =0;
+  uint8_t maxhue =255;
+  uint8_t config = 0; // different configs
+  bool reversed = false;
+  bool mirrored = false;
+};
+
+Pattern_Data holds which mode between strip splitting and Z layering is active, and Subpattern_Data of each individual loaded pattern to be processed.
+
+Within pattern_Data is where the different parameters values for individual patterns are set.  
+
+Inside process_pattern(), reverse and mirrored flags are checked, fHue is mapped within the range of minHue-maxHue.
+
+Brightness and smoothing are processed in post after process_pattern.
+
+Pattern Histories struct
+Holds the history of variables specific to patterns used in pattern processing and unprocessed LED buffer. 
+
+
+
+## Globally Defined Variables
 
 **`NUM_LEDS`** - Defines the number of LEDs on the light strip being used.
 
