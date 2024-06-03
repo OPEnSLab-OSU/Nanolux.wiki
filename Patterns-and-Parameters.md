@@ -145,19 +145,15 @@ These are specific to certain patterns that take in certain variables
 
 ## Globally Defined Variables
 
-**`NUM_LEDS`** - Defines the number of LEDs on the light strip being used.
+**`MAX_LEDS`** - Defines the number of LEDs on the light strip being used.
 
 **`LED_TYPE`** -  A designation for the type of LED chipset (SK9822 in this case) been used. This parameter needs to be passed in addLeds () in FastLED library.
-
-**`COLOR_ORDER`** - This parameter specifies the order in which the color components are sent to each LED. This parameter needs to be passed in addLeds () in FastLED library.
 
 **`MAX_BRIGHTNESS`** - An integer (int) which defines the maximum brightness value that map your volume level to. 0 is minimum brightness value for the brightness level.
 
 **`FRAMES_PER_SECOND`** - An integer (int) that represents the desired frame rate for the LED animation. Used in delay() in FastLED library.
 
-**`COOLING`** - Defines the cooling factor of the fire pattern.
 
-**`SPARKING`** - Defines how stochastic the fire pattern will be on a range from 0-255.
 
 
 ## Global Variables
