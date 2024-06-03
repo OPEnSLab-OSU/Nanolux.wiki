@@ -12,7 +12,7 @@ For some background information, vReal contains 128 samples, where indexes 0, 1,
 ### vowel_detection()
 **Parameters:** N/A  
 **Return Type:** `VowelSounds`  
-**Description:** Normalizes the `vReal` array, then proceeds to analyze the `vReal` array for formants. Depending on the position of the peaks, vowels will be identified and returned as a `VowelSounds` type.
+**Description:** Normalizes the `vReal` array, then proceeds to analyze the `vReal` array for formants. Depending on the position of the peaks, vowels will be identified and returned as a `VowelSounds` enumeration.
 
 ## Enumerations/Types:
 
