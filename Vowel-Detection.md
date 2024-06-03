@@ -32,7 +32,7 @@ enum VowelSounds {
 To debug or test for formant peaks, insert the block of code below immediately after the vReal data normalization in the `vowels_raindrop()` function. This code will output peaks of 0.8 or greater. If you want to test for subpeaks, you can adjust the value on the third line to a lower threshold, such as 0.6.
 
 ```c
-if (maxVal > noise_threshold) Serial.println("NEW ARRAY");
+if (maxVal > noise_threshold) Serial.println("NEW SAMPLE ARRAY");
 for (int i = 3; i < SAMPLES - 2; i++) {
     if (vReal[i] > .8) {
         Serial.print("Potential peak at index ");
