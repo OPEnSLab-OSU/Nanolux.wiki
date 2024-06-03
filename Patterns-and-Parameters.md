@@ -281,3 +281,8 @@ These patterns are not included in the patterns.cpp but are listed in patternsta
 **`void bounce_back()`** - Similar to talking_moving(), but with two clusters of light instead of three, and some of the variables are set to different values. Remaps the volume variable: (int offsetFromVolume = remap(volume, MIN_VOLUME, MAX_VOLUME, 0, 12500)). The last parameter in this remap controls how far the trailing LED will stray from the lead LED when volume is detected. A good range is 7500-12500. Uses blur and fade.
 
 **`void volume_level_middle_bar_freq_hue_with_fade_and_blur()`** - The fHue value determines the color displayed, which starts from the middle of the LED strip and expands outwards based on the current volume detected. Includes a fade effect and a blur effect. 
+
+## Potential Future Additions
+
+* Expand into the usage of color palettes
+* Make sensitivity a pattern level setting instead of a strip level setting. Currently sensitivity is a general setting, not specific to each pattern.
