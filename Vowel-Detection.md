@@ -1,5 +1,3 @@
-# Vowel Detection Documentation
-
 ## Background
 
 For some background information, vReal contains 128 samples, where indexes 0, 1, 127 are garbage (very large).
