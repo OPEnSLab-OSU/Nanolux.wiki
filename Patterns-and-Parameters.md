@@ -25,26 +25,26 @@ Finally, post processing effects such as direction and smoothing are applied.
 Describes a pattern by name, whether it will be presented to the user in the
 web application and the function that implements the pattern.
 
-typedef struct Pattern{
-  int index;
-  const char *pattern_name;
-  bool enabled;
-  void (*pattern_handler)(Pattern_History *, int, Subpattern_Data *);
-};
+`typedef struct Pattern{`
+  `int index;`
+  `const char *pattern_name;`
+  `bool enabled;`
+  `void (*pattern_handler)(Pattern_History *, int, Subpattern_Data *);`
+`};`
 
 Int index is the pattern index to be referenced
 Boolean sets if its visible to the user to the WebApp
 Pattern handler accesses the Pattern function, along with its Pattern_History and Subpattern_Data struct for that specific pattern
 
 The array mainPattern holds the array of all Pattern structs of all available patterns.
-Pattern mainPatterns[]{
-    { 0, "None", true, blank},
-    { 1, "Pixel Frequency", true, pix_freq},
-    { 2, "Confetti", true, confetti},
-    { 3, "Hue Trail", true, hue_trail},
-    ….
-    { 11, "Rain Drop", true, random_raindrop}
-}
+`Pattern mainPatterns[]{`
+    `{ 0, "None", true, blank},`
+    `{ 1, "Pixel Frequency", true, pix_freq},`
+    `{ 2, "Confetti", true, confetti},`
+    `{ 3, "Hue Trail", true, hue_trail},`
+    `….`
+    `{ 11, "Rain Drop", true, random_raindrop}`
+`}`
 
 ### Strip Data, Pattern Data and Pattern Histories
 Strip_Data struct contains the Pattern_Data structs (up to 4, as 4 different patterns can be displayed on a single strip at one time). Holds variable strip configuration data..
