@@ -8,9 +8,7 @@ This is ideal for a few reasons:
 * It (theoretically) allows MacOS users to deploy the web application
 * It removes size constraints on the application, allowing for higher-quality assets
 
-## How do I use SD Loader?
-
-### Wiring
+## How do I wire an SD card adapter?
 
 Currently, no Audiolux board revision has direct support for SD Loader. Fortunately, adding an SD card slot is relatively simple. You can go about it one of two ways:
 
