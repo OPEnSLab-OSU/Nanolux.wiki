@@ -66,14 +66,4 @@ After assembly of the PCB and programming of the board, the audiolux is ready to
 [Matthew Manuguid](manuguim@oregonstate.edu) - Patterns\
 [Nicholas Wooldridge](wooldrni@oregonstate.edu) - Audio Analysis
 
-=======
-
-
-## 3D Housing Models
-
-### [Blender File](https://github.com/OPEnSLab-OSU/Nanolux/blob/main/Enclosure/nanolux.blend)
-
-### [FBX File](https://github.com/OPEnSLab-OSU/Nanolux/blob/main/Enclosure/nanolux.fbx)
-
-### [STL File](https://github.com/OPEnSLab-OSU/Nanolux/blob/main/Enclosure/nanolux.stl)
 
