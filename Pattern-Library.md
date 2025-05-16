@@ -30,9 +30,9 @@
 * Blend In
 * Bleed Through
 * Case Studies
-* * Percussion Case
-* * Centroid Case
-* * Salient Frequencies Case
+** Percussion Case
+** Centroid Case
+** Salient Frequencies Case
 * Synesthesia Rolling
 * Note EQ
 * String Theory
