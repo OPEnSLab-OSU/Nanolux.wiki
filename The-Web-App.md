@@ -2,6 +2,13 @@
 
 The web app presents a graphical user interface allowing the configuration of the device. The application is served by a web server in the firmware. Once running, the application will communicate with the embedded server through an API.
 
+The current state of the Web App looks like this:
+
+![AudioLux Web App Settings Page](https://github.com/user-attachments/assets/15b1fe2d-76bb-44d7-b4b3-88f0c9a8a8fe)
+
+![AudioLux Web App Wifi Page](https://github.com/user-attachments/assets/524c063c-d2f2-4181-8f52-2f880f8bd67d)
+
+
 ## Architecture
 
 The application is very simple and based on [Preact.js](https://preactjs.com/), a minified version of React. Even though it is very small, Preact.js provides all the main functionality of its big sibling. There is not enough complexity in the application to merit it being implemented in a MVVM or MVC pattern, so there is no model. Nonetheless, a modest effort is invested in providing some decoupling and modularization.
@@ -29,6 +36,9 @@ npm run dev
 # build for production with minification
 npm run build
 
+# remove unnecessary files from the production build
+npm run clean
+
 # test the production build locally
 npm run serve
 
@@ -38,91 +48,43 @@ npm run test
 
 For a detailed explanation of how things work, check out the [CLI Readme](https://github.com/developit/preact-cli/blob/master/README.md).
 
-## Uploading the app to the AudioLux device
+## Uploading the Web App to the SD card
 
-The Web App is separate from the firmware that runs on the AudioLux device. Once the Web App is built, it must be transferred to the device where it is saved in a memory partition configured as persistent storage with a simple file system.
+The Web App is separate from the firmware that runs on the AudioLux device. Once the Web App is built, it must be transferred to an SD card that can be connected to the AudioLux device.
 
-The web is built for deployment using the `npm run build` command, as mentioned above. Once done, the app files will be in a `build` directory of the Web App folder. The following files and folders must be copied to the device:
+The web app is built for deployment using the `npm run build` command, as mentioned above. Once done, the app files will be in a `build` directory of the Web App folder. The following files and folders must be copied to the SD card:
 
  - The `assets` folder and its contents.
  - All the `.html`, `.js`, and `.json` files.
  - All the `.css` files.
 
-Do _not_ copy the map files. Do _not_ copy the ssr-build folder.
+Do _not_ copy the map files. Do _not_ copy the ssr-build folder. These can be removed from the `build` directory with the `npm run clean` command, as mentioned above.
 
-[See below for instructions on how to send the web app to the device](#setting-up-the-file-system-for-the-web-app).
+[See below for instructions on how to upload the web app to the SD card](#setting-up-the-SD-card).
 
->NOTE: deploying the app to the device will delete any state saved to disk. All settings will revert to defaults; this means it will lose any local network configuration it might have saved.
-
-
-# Setting up the file system for the Web App
-
-As mentioned above, the Web App served by the AudioLux is not part of the firmware executable. Instead, the web files are stored in a 'filesystem' that resides in a different area of the flash in the ESP32 and acts in a way that loosely resembles a hard disk. Creating this storage area and loading the app is separate from the regular compile/upload flow of the Arduino build. The procedure below shows how to install the required tools and upload the Web app to flash.
+>NOTE: Replacing the contents of the SD card will delete any state saved to the card. All settings will revert to defaults; this means it will lose any local network configuration it might have saved.
 
 
-## Assumptions
+# Setting up the SD card
 
-This procedure assumes the user is running Windows and the [Arduino IDE Setting Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Arduino-IDE-Setting-Guide) has been completed. 
+As mentioned above, the Web App served by the AudioLux is not part of the firmware executable. Instead, the web app files are stored on an SD card that the AudioLux device accesses to serve the Web App.
 
+To upload to the SD card, first connect your SD card to a computer using a USB card reader. The SD card should show up in your device's file management application (File Explorer if using Windows or Finder if using MacOS), as seen below:
 
-## File System
+![SD card audiolux](https://github.com/user-attachments/assets/88858d11-c0f7-458f-a33d-c7fb94c91ddd)
 
-The AudioLux firmware uses a LittleFS ESP33 library to access external storage (really just a memory partition in the on-chip flash). The Arduino IDE needs a plugin to upload files to this storage area. To install the plugin:
+Ensure that the SD card is formatted as FAT32. This can be done right-clicking on the SD card in your file system and selecting `format...`, then selecting FAT32 under `File system`, as seen below:
 
-1. Download the [latest release of the plugin](https://github.com/lorol/arduino-esp32fs-plugin/releases).
+![SD formatting audiolux](https://github.com/user-attachments/assets/397063ac-668e-4448-ab09-fa135d810589)
 
-2. Unzip the file.
+>NOTE: SD cards with a capacity over 32GB are formatted as exFAT and may not have FAT32 listed for formatting, thus may be incompatible with the ESP32 microcontroller on the AudioLux device. Additionally, formatting the SD card will remove all files from the SD card, so upload the Web App files to the card after it has been formatted correctly.
 
-3. You must copy `esp32fs.jar` to the `tool` directory of your Sketchbook location. To find your Sketchbook location, in the Arduino Ide go to Preferences:
+Once the SD card is found in your file system and formatted correctly, the Web App's files in the `build` directory can be copied to the root directory of the SD card. The SD card file system should look similar to this when done correctly:
 
-      ![image](https://user-images.githubusercontent.com/6352296/205776739-b2f816ea-aa77-4516-9357-be0eb2d76ebf.png)
+![SD card done](https://github.com/user-attachments/assets/b6a30496-6f3f-4ccb-b97a-e912fbf57230)
 
-4. Ensure that the Sketchbook location has the path: `tools/ESP32FS/tool/`. For example, if the Sketchbook location is `<homedir>/Documents/Arduino`, 
-then the path `<homedir>/Documents/Arduino/tools/ESP32FS/tool/` must exist. If it doesn't create all the required folders to complete it.
+Now the SD card can be ejected from your device and inserted into the SD card slot on the AudioLux device.
 
-5. Copy  `esp32fs.jar` to `tools/ESP32FS/tool/`
-
-      ![image](https://user-images.githubusercontent.com/6352296/205777484-4032974c-a442-4b1b-bec6-88188c09ea9f.png)
-
-6. The plugin depends on an external executable, `mklittlefs.exe`, that is not included with the Arduino IDE. To get that program, download the [latest release](https://github.com/earlephilhower/mklittlefs/releases) (for Windows, get the `x86_64-w64-mingw32` variant).
-
-7. Unzip the file and copy the executable to `<homedir>\AppData\Local\Arduino15\packages\esp32\hardware\esp32\1.0.6\tools`.
-
-      ![image](https://user-images.githubusercontent.com/6352296/205778749-b81a7182-218b-4396-a3c2-9ab9fd2d4863.png)
-
-8 Restart the Arduino IDE.
-
-
-## Uploading files to the ESP32
-
-Once the plugin is installed, there should be a new item in the `Tools` menu:
-
-![image](https://user-images.githubusercontent.com/6352296/205780242-603a1177-22f8-4060-b5f1-ca14a3561a28.png)
-
-The plugin expects a Sketch to be open and that a folder called `data` exists in the Sketch's directory.
-
-![image](https://user-images.githubusercontent.com/6352296/205780169-731dca01-5d00-4666-bcc5-2430188ae9ca.png)
-
-Whatever is in the data directory will be copied to the flash area designed as external storage.
-
-To send files to the ESP32:
-
-1. Copy the files and/or folders to the `data` directory. Then select `Tools->ESP32 Sketch Data Upload`.
-
-2. In the dialog box that appears, make sure `LittleFS` is selected, and click `OK`.
-    
-      ![image](https://user-images.githubusercontent.com/6352296/205781672-e4225080-89a3-4da3-bd23-742b55f78f8f.png)
-
-
-The plugin will initialize the storage area and upload the files.
-
-![image](https://user-images.githubusercontent.com/6352296/205781981-0bcc6f6d-ec09-4399-8fb0-f404f7d7e107.png)
-
-
-By following these steps, you can successfully build the AudioLux WebApp, deploy it to the device, and set up the file system for storing the application files.
-
-
-
-
+By following these steps, you can successfully build the AudioLux Web App and deploy it with the device.
 
 
