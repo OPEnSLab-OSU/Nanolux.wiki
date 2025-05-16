@@ -11,7 +11,7 @@ go to https://www.arduino.cc/en/Main/Software.
 
 <img width="949" alt="Screen Shot 2022-05-09 at 15 56 21" src="https://user-images.githubusercontent.com/46466611/167511809-1b24648d-1f92-4a2d-988e-ba86803504f9.png">.
 
-On the download page, scroll to find the latest available version, and click on the download file link that matches your operating system. For Windows, I prefer the ZIP file option. NOTE: Arduino 2.x does not seem to work well with some of the libraries used. So stick to the latest 1.x release. 
+On the download page, scroll to find the latest available version, and click on the download file link that matches your operating system. For Windows, I prefer the ZIP file option.  
 
 Allow some time for the download to complete. Then, look for the installation file in your download folder, “~/Downloads” for the Mac and “Downloads” on Windows. Or the specific location that you set on your computer.
 
