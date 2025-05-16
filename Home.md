@@ -13,7 +13,7 @@ The following Wiki is a complete accounting of the software stack involved with 
 
 
 ## User Guide
-![AudioLux Device](https://github.com/user-attachments/assets/ca5ad368-d76d-4dd4-ae46-d42d682f0159)
+![AudioLux Device](https://github.com/user-attachments/assets/3c07ba33-18ca-4cab-8262-6b52bf8414ce)
 
 
 **A** The ESP32 Microcontroller \
