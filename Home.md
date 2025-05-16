@@ -1,7 +1,7 @@
 
 # Welcome to the Nanolux Wiki!
 
-Here, you can find our [User Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki#user-guide), our [Arduino Setup Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Arduino-IDE-Setting-Guide), and our [Hardware Setup Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Hardware-Preparation-Guide).
+Here, you can find our [User Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki#user-guide) and our [Arduino Setup Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Arduino-IDE-Setting-Guide)
 
 
 ## Overview
