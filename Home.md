@@ -3,6 +3,15 @@ Welcome to the Nanolux wiki!
 
 Here, you can find our [User Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki#user-guide), our [Arduino Setup Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Arduino-IDE-Setting-Guide), and our [Hardware Setup Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Hardware-Preparation-Guide).
 
+## Overview
+The following Wiki is a complete accounting of the software stack involved with building software on top of the Nanolux hardware. Each topic will explain an available component involved with the hardware if using the library file system currently marked: [main](https://github.com/OPEnSLab-OSU/Nanolux/tree/main/main).
+
+## Available Topics
+### [Audio Analysis](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Audio-Analysis)
+### [Custom Utility Functions](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Custom-Utility-Functions)
+### [Pattern Library](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Pattern-Library)
+### [Web App](https://github.com/OPEnSLab-OSU/Nanolux/wiki/The-Web-App)
+
 ## User Guide
 ![Diagram of the device](https://i.imgur.com/nj0NKn4.jpg)
 
@@ -81,15 +90,6 @@ Requirements
 * Modern shock-proof and throw-proof
 =======
 # Welcome to the Nanolux Wiki!
-
-## Overview
-The following Wiki is a complete accounting of the software stack involved with building software on top of the Nanolux hardware. Each topic will explain an available component involved with the hardware if using the library file system currently marked: [main](https://github.com/OPEnSLab-OSU/Nanolux/tree/main/main).
-
-## Available Topics
-### [Audio Analysis](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Audio-Analysis)
-### [Custom Utility Functions](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Custom-Utility-Functions)
-### [Pattern Library](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Pattern-Library)
-### [Web App](https://github.com/OPEnSLab-OSU/Nanolux/wiki/The-Web-App)
 
 ## 3D Housing Models
 
