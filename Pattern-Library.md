@@ -38,3 +38,4 @@ The patterns that currently exist are as follows:
 * String Theory
 * Splash Theory
 * Delta Heat
+* Gradient
