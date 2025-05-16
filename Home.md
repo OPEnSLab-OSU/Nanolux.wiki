@@ -7,7 +7,6 @@ The following Wiki is a complete accounting of the software stack involved with 
 ### [User Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki#user-guide)
 ### [Arduino Setup Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Arduino-IDE-Setting-Guide)
 ### [Audio Analysis](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Audio-Analysis)
-### [Custom Utility Functions](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Custom-Utility-Functions)
 ### [Pattern Library](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Pattern-Library)
 ### [Web App](https://github.com/OPEnSLab-OSU/Nanolux/wiki/The-Web-App)
 
