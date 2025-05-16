@@ -1,17 +1,16 @@
 
 # Welcome to the Nanolux Wiki!
 
-Here, you can find our [User Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki#user-guide) and our [Arduino Setup Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Arduino-IDE-Setting-Guide)
-
-
-## Overview
 The following Wiki is a complete accounting of the software stack involved with building software on top of the Nanolux hardware. Each topic will explain an available component involved with the hardware if using the library file system currently marked: [main](https://github.com/OPEnSLab-OSU/Nanolux/tree/main/main).
 
 ## Available Topics
+### [User Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki#user-guide)
+### [Arduino Setup Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Arduino-IDE-Setting-Guide)
 ### [Audio Analysis](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Audio-Analysis)
 ### [Custom Utility Functions](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Custom-Utility-Functions)
 ### [Pattern Library](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Pattern-Library)
 ### [Web App](https://github.com/OPEnSLab-OSU/Nanolux/wiki/The-Web-App)
+
 
 
 ## User Guide
