@@ -26,10 +26,36 @@ After assembly of the PCB and programming of the board, the audiolux is ready to
 
 
 ## Team
+2021-2022
+
 [John Zontos](zontosj@oregonstate.edu) - Software Engineer \
-[Evan Cochran](cochraev@oregonstate.edu) - Hardware Egineer \
+[Evan Cochran](cochraev@oregonstate.edu) - Hardware Engineer \
 [Longjie Guan](guanl@oregonstate.edu) - Hardware Engineer \
 [Ming Wei](weimi@oregonstate.edu) - Software Engineer 
+
+2022-2023 Team:
+
+[Andrew Gingerich](gingeria@oregonstate.edu) \
+[Luke Goldsworthy](goldswol@oregonstate.edu) \
+[Mac Handley](handlem@oregonstate.edu) \
+[Vishnu Kalidas](kalidasv@oregonstate.edu) \
+[Jorden Mortenson](mortejor@oregonstate.edu) \
+[David Mora](morad@oregonstate.edu)
+
+2023-2024 Team:
+
+[Andrew Adisoemarta](adisoema@oregonstate.edu) \
+[Anshul Batish](batisha@oregonstate.edu) \
+[Caleb Shilling](shillinc@oregonstate.edu) \
+[Can Yang](yangca@oregonstate.edu) \
+[Scout Hawkey](hawkeys@oregonstate.edu)
+
+2024-2025 Team:
+
+[Andrew Craeton](craetona@oregonstate.edu) - Rotary Encoder, Web App Back-end \
+[Theodore Ngo](ngoth@oregonstate.edu) - Web App Front-end\
+[Matthew Manuguid](manuguim@oregonstate.edu) - Patterns\
+[Nicholas Wooldridge](wooldrni@oregonstate.edu) - Audio Analysis
 
 
 Requirements
