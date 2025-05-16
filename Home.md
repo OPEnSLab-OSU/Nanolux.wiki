@@ -26,7 +26,7 @@ After assembly of the PCB and programming of the board, the audiolux is ready to
 
 
 ## Team
-2021-2022
+2021-2022 Team:
 
 [John Zontos](zontosj@oregonstate.edu) - Software Engineer \
 [Evan Cochran](cochraev@oregonstate.edu) - Hardware Engineer \
