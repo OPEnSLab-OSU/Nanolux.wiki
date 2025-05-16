@@ -1,16 +1,15 @@
 ## What is SD Loader?
 
-SD Loader is an experimental feature that allows the Nanolux web application to be deployed via a micro SD card rather than flashing it to the device's onboard storage.
-
+SD Loader is a feature that allows the Nanolux web application to be deployed via a micro SD card.
 This is ideal for a few reasons:
 
 * It removes the project's Arduino IDE 1.8 dependency
-* It (theoretically) allows MacOS users to deploy the web application
+* It allows MacOS users to deploy the web application
 * It removes size constraints on the application, allowing for higher-quality assets
 
 ## How do I wire an SD card adapter?
 
-Currently, no Audiolux board revision has direct support for SD Loader. Fortunately, adding an SD card slot is relatively simple. You can go about it one of two ways:
+Most AudioLux devices should have an SD card slot attached to the PCB already; however, adding an SD card slot is relatively simple. You can go about it one of two ways:
 
 * Solder an existing SD to Micro SD adapter to pins on the ESP32
 * Purchase a MicroSD SPI breakout board ([like this one from Adafruit](https://learn.adafruit.com/adafruit-microsd-spi-sdio/pinouts)) and solder pins as needed
@@ -39,7 +38,7 @@ If you choose to purchase a breakout board, identify pins through supplied vendo
 
 ## How do I enable and use SD Loader?
 
-In the ESP32 codebase, navigate to webserver.h and uncomment the macro SD_LOADER. This will disable LittleFS and enable SD Loader.
+In the ESP32 codebase, navigate to webserver.h and ensure the macro SD_LOADER is uncommented.
 
 Once that's done, compile the web app and clean it using the following commands:
 
@@ -48,3 +47,5 @@ Once that's done, compile the web app and clean it using the following commands:
 `npm run clean`
 
 Copy all files from the "build" folder to the SD card's root directory. Then, insert the SD card into the slot connected to the Audiolux.
+
+For more detailed steps for using SD loader, go here: [Uploading the Web App to the SD Card](https://github.com/OPEnSLab-OSU/Nanolux/wiki/The-Web-App#uploading-the-web-app-to-the-sd-card)
