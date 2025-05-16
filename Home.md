@@ -13,24 +13,25 @@ The following Wiki is a complete accounting of the software stack involved with 
 
 
 ## User Guide
-![Diagram of the device](https://i.imgur.com/nj0NKn4.jpg)
+![AudioLux Device](https://github.com/user-attachments/assets/ca5ad368-d76d-4dd4-ae46-d42d682f0159)
 
-**1** The onboard microphone \
-**2** Pattern cycling button \
-**3** Signal attenuation \
-**4A** Audio jack input \
-**4B** Audio jack output \
-**5** 5V power source \
-**6** LED strip connection
 
-* The onboard microphone is used to pick up ambient noise in the room. It is only capable of mono analysis. \
-* The pattern cycle button is pressed to go to the next pattern. Please note the first pattern is blank to avoid any unexpected current draw on start up; press the button to begin displaying the patterns. \
-* The signal attenuation is a knob that can be rotated to adjust the perceived volume of the signal. It works for both the mic and audio jacks, and does not affect the audio jack output. \
-* The audio jack input and output are 3.5mm jacks which can be used with phones, computers, etc. As long as both are plugged in, it doesn't matter which one is input and which one is output. When plugged in, the microphone will not be connected to the system. \
+**A** The ESP32 Microcontroller \
+**B** SD card slot \
+**C** Potentiometer \
+**D** Audio jack input \
+**E** Rotary encoder \
+**F** LED strip pins \
+
+* The ESP32 Feather board is powered through the micro USB connector and controls input and output signals from the rest of the device's hardware. \
+* The SD card slot holds a single micro SD card to store and serve the AudioLux web application.
+* The potentiometer is a knob that can be rotated to adjust the perceived volume of the signal. \
+* The audio jack input is a 3.5mm jack which can be used with phones, computers, etc. \
+* The rotary encoder can be rotated to switch between the device's patterns or pressed to cycle between pattern postprocessing modes. Please note the first pattern is blank to avoid any unexpected current draw on start up; cycle the rotary encoder once to begin displaying the patterns. \
 * Power for the system is supplied via a 5v regulated wall adapter. It is recommended to support a minimum of 3 amps, and the regulator _must be 5 volts_. 
 * The layout for the LED strip is power, clock, data, ground, running left to right in the above image.
 
-After assembly of the PCB and programming of the board, the audiolux is ready to use. Plug in the LED strip, and plug in 5v power. A light on the ESP32 should light up, indicating it has power. Press the button to cycle through the patterns, which will be generated using ambient audio picked up by the mic. You can then plug in a 3.5mm (aux) cable, allowing you to use your phone or computer to supply the audio signal. The output of the 3.5mm jack can be directed to a speaker, another audiolux, or any other 3.5mm input that you desire. 
+After assembly of the PCB and programming of the board, the audiolux is ready to use. Plug in the LED strip, and plug in 5v power. A light on the ESP32 should light up, indicating it has power. Rotate the rotary encoder to cycle through the patterns, which will be generated using ambient audio picked up by the device. You can then plug in a 3.5mm (aux) cable, allowing you to use your phone or computer to supply the audio signal. 
 
 
 
