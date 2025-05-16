@@ -50,7 +50,9 @@ The patterns that currently exist are as follows:
 
 * Case Studies
     * Percussion Case - Uses the "Detect Percussion" module. When the module detects percussion when it previously hadn't been, it will send a color down the LED strip
+
     * Centroid Case - Uses the "Centroid" module, which determines the average of all frequencies. Maps the LED strip to the different frequencies, and showcases a left and right from where the centroid frequency is located
+
     * Salient Frequencies Case - Uses the "Salient Frequencies" module, which determines the frequencies with the most change in amplitude from the last sampled audio. Maps the LED strip to frequencies, and wherever the salient frequencies are, it will create a splashing effect
 
 * Synesthesia Rolling - Maps the current note to a color
