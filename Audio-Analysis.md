@@ -1,76 +1,84 @@
+## Audio Processing Overview
+
+The AudioLux device samples the audio input at a fixed rate and buffer size, applies a Hamming window, then performs a fast Fourier transform (FFT) to convert time‑domain samples into frequency‑domain magnitudes. These magnitudes feed AudioPrism modules and custom analysis functions that extract audio features (listed below). This pipeline runs every loop, giving patterns a real time stream of audio features that are easily accessed. The class handles running only the necessary modules a maximum of one time per loop. The purpose of this class is to make patterns easier to write and as efficient as possible, while providing an interface for a wide range of audio features. 
+
+We recommend that you get familiar with fast Fourier transforms, audio sampling fundamentals, and the [AudioPrism](https://github.com/udellc/AudioPrism) Library before starting on this project.
+
 ## File Structure
 
-Audio analysis in Nanolux is separated into two sets of files:
-
-- core\_analysis.cpp, core\_analysis.h
-- ext\_analysis.cpp, ext\_analysis.h
-
-These sets are frequently referred to as "core" and "extended" analysis. Core analysis performs the heart of the audio processing, including audio sampling, the FFT calculation, and volume and frequency delta calculations. Extended analysis performs more specific functions that are typically one-offs and used only in one or two patterns.
+```text
+main/
+├── audio_analysis.cpp   # Implements the AudioAnalysis class: sampling → FFT → AudioPrism modules → caching
+├── audio_analysis.h     # Declares AudioAnalysis public API (runners, getters, resetCache)
+├── nanolux_util.h       # Hardware constants & helpers:
+│                         #   • ANALOG_PIN, SAMPLES, SAMPLING_FREQUENCY  
+│                         #   • MIN_FREQUENCY, MAX_FREQUENCY  
+│                         #   • map(), timing, etc.
+└── nanolux_types.h      # Shared typedefs & structs (Pattern_Data, Strip_Buffer, …)
+```
 
 ## Accessing Audio Features
 
-Access of audio features, like frequency and volume, should be done through their respective global variables.
+Audio features are accessed through getters in the AudioAnalysis object. 
 
-For most audio processing functions, Nanolux has a related function, often called something like "update_[FEATURE]." These functions are responsible for updating global variables, which then provide access points for audio features.
+| Getter                         | Return Type | Description                                  |
+| ------------------------------ | ----------- | -------------------------------------------- |
+| `getVReal()`                   | `double*`   | Raw magnitude spectrum `[0…SAMPLES-1]`       |
+| `getPeak()`                    | `double`    | Dominant frequency (Hz)                      |
+| `getVolume()`                  | `double`    | Mean amplitude                               |
+| `getMaxDelta()`                | `int`       | Largest spectral change between loops        |
+| `getDeltas()`                  | `float*`    | Spectral deltas per bin `[0…SAMPLES/2-1]`    |
+| `getSalientFreqs()`            | `int*`      | Top 3 salient frequency bin indices          |
+| `getCentroid()`                | `float`     | Spectral centroid                            |
+| `getPercussionPresence()`      | `bool`      | True if percussion is detected               |
+| `getNoisiness()`               | `float`     | Noise metric                                 |
+| `getFiveBandSplit(int len)`    | `double*`   | Five‑band energy split, scaled to LED length 
 
-The benefit of this is that developers can spend less time worrying about pointers and properly freeing them, and instead just grab the exact values they need from an external variable.
 
-If developing a new audio analysis function in ext\_analysis.cpp, ensure the update function is ran inside of audio\_analysis() in main.ino.
+## Adding an Analysis Function
 
-The following audio features can be accessed this way:
+In audio_analysis.h, add your storage and flag:
 
-- **volume** (double)
-- **peak** (double) (peak audio frequency)
-- **maxDelt** (double) (frequency with largest delta between iterations)
-- **formants[3]** (double)
-- **fbs** (double) (five band split)
+    bool   myFeatureUpdated = false;
+    MyType myFeature        = {};
 
-The only 2 features accessed differently are five-band-split and vowel detection. Five-band-split is partially dependent on the number of LED pixels that are on the segment of the LED strip, so any pattern that utilizes it must call update\_five\_band\_split(int len) **before** accessing the associated global object. Vowel detection doesn't utilize pointers or variables (it returns an enum), so simply calling the vowel\_detection() function will return the detected vowel.
+In audio_analysis.cpp, add the analysis function implementation and getter:
 
-If you want to develop your own audio processing function, the following objects and constants may be useful:
+    void AudioAnalysis::updateMyFeature() {
+    	// compute myFeature
+    }
 
-- **vReal[]**: After processing, contains the magnitude of each frequency "bucket." Each bucket contains a range of frequencies that correspond to an integer index.
-- **SAMPLES**: An integer(int) of samples captured by the microphone which corresponds to the amount of data points captured every iteration by the Nanolux hardware. Must be some power of 2 between 128-1024.
-- **MAX_FREQUENCY**: The maximum frequency detectable. Corresponds to the bucket at vReal[SAMPLES-1].
-- **MIN_FREQUENCY**: The minimum frequency detectable. Corresponds to the bucket at vReal[0].
+    MyType AudioAnalysis::getMyFeature() {
+    	if (!myFeatureUpdated) {
+    		updateMyFeature();
+        	myFeatureUpdated = true;
+      	}
+      	return myFeature;
+    }
 
-Additionally, the current pin used for analog input is defined as **ANALOG_PIN**, located in nanolux\_util.h, along with some of the objects listed above.
+Remember to reset the flag in resetCache(). This is done to prevent pattern helper functions from running the module multiple times on the same data.
 
-## Copying to a Global that is an Array
+## Example Usage
 
-Some audio features, such as formants, require multiple values to be stored in an array. If your main analysis function returns a dynamically-allocated pointer:
+	void loop() {
+  
+		// 1) sample and FFT to prepare for 
+ 		audioAnalysis.runSampleAudio();
+ 		audioAnalysis.runComputeFFT();
 
-	// Create an array to store the formants
-	double* temp_formants = new double[3];
-	
-	// Store the formants
-	temp_formants[0] = F0;
-	temp_formants[1] = F1;
-	temp_formants[2] = F2;
-	
-	// Output the array containing each formant
-	return temp_formants;
+  		// 2) run the currently selected pattern, which may call any of the getters:
+  		void pattern() {
+  			double volume      = audioAnalysis.getVolume();
+  			double peakFreq    = audioAnalysis.getPeak();
+  			int    maxDelta    = audioAnalysis.getMaxDelta();
+  			float* deltas      = audioAnalysis.getDeltas();
+  			int*   salients    = audioAnalysis.getSalientFreqs();
+			float  centroid    = audioAnalysis.getCentroid();
+ 	  		bool   percussion  = audioAnalysis.getPercussionPresence();
+ 	  		float  noisiness   = audioAnalysis.getNoisiness();
+	  		double* fbs        = audioAnalysis.getFiveBandSplit(LED_COUNT);
+	  	}
 
-You can utilize the temp\_to\_array function, which automatically performs the copying and deleting of the pointer.
-
-	/// @brief Used for moving a temporary pointer into
-	/// another pointer.
-	///
-	/// @param temp The temporary pointer to copy from.
-	/// @param arr  The global pointer to copy to.
-	/// @param len  The number of elements to copy.
-	///
-	/// Automatically deletes temp after copy is finished.
-	///
-	/// Intended to be used to copy temporary audio analysis
-	/// pointer data into global arrays.
-	void temp_to_array(double * temp, double * arr, int len){
-	  memcpy(arr, temp, sizeof(double) * len);
-	  delete[] temp;
-	}
-
-	/// @brief Moves data from the formant calculation
-	/// function to the global array.
-	void update_formants() {
-	  temp_to_array(density_formant(), formants, 3);
+	  	// 3) clear the flags for next loop
+	  	audioAnalysis.resetCache();
 	}
