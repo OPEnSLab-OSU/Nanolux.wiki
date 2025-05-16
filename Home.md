@@ -1,5 +1,5 @@
 
-Welcome to the Nanolux wiki!
+# Welcome to the Nanolux Wiki!
 
 Here, you can find our [User Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki#user-guide), our [Arduino Setup Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Arduino-IDE-Setting-Guide), and our [Hardware Setup Guide](https://github.com/OPEnSLab-OSU/Nanolux/wiki/Hardware-Preparation-Guide).
 
@@ -91,7 +91,7 @@ Requirements
 * Easy to disassemble and reassemble
 * Modern shock-proof and throw-proof
 =======
-# Welcome to the Nanolux Wiki!
+
 
 ## 3D Housing Models
 
