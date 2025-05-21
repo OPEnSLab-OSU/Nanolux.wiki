@@ -8,6 +8,13 @@ The current state of the Web App looks like this:
 
 ![AudioLux Web App Wifi Page](https://github.com/user-attachments/assets/524c063c-d2f2-4181-8f52-2f880f8bd67d)
 
+## Styling
+
+The web app was stylized and formatted based on the following styling guide to ensure that the web app is accessible to a broad audience of users:
+
+ 
+[Accessibility Style Guide - Graphics, Social Media, Newsletters.pdf](https://github.com/user-attachments/files/20358546/Accessibility.Style.Guide.-.Graphics.Social.Media.Newsletters.pdf)
+
 
 ## Architecture
 
