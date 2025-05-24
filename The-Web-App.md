@@ -13,7 +13,8 @@ The current state of the Web App looks like this:
 The web app was stylized and formatted based on the following styling guide to ensure that the web app is accessible to a broad audience of users:
 
  
-[Accessibility Style Guide - Graphics, Social Media, Newsletters.pdf](https://github.com/user-attachments/files/20358546/Accessibility.Style.Guide.-.Graphics.Social.Media.Newsletters.pdf)
+[Cymaspace Accessibility Style Guide 2025.pdf](https://github.com/user-attachments/files/20420837/Cymaspace.Accessibility.Style.Guide.2025.pdf)
+
 
 
 ## Architecture
