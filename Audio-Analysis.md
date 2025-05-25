@@ -1,84 +1,93 @@
 ## Audio Processing Overview
 
-The AudioLux device samples the audio input at a fixed rate and buffer size, applies a Hamming window, then performs a fast Fourier transform (FFT) to convert time‑domain samples into frequency‑domain magnitudes. These magnitudes feed AudioPrism modules and custom analysis functions that extract audio features (listed below). This pipeline runs every loop, giving patterns a real time stream of audio features that are easily accessed. The class handles running only the necessary modules a maximum of one time per loop. The purpose of this class is to make patterns easier to write and as efficient as possible, while providing an interface for a wide range of audio features. 
+The AudioAnalysis class samples the audio input at a fixed rate and buffer size, applies DC removal and a Hamming window, then performs a Fast Fourier Transform (FFT) to convert time domain samples into frequency domain magnitudes. These magnitudes feed AudioPrism modules and custom analysis functions that extract audio features. Internally, only the necessary analysis routines run once per loop, and results are cached to make pattern code both simple and efficient.
 
-We recommend that you get familiar with fast Fourier transforms, audio sampling fundamentals, and the [AudioPrism](https://github.com/udellc/AudioPrism) Library before starting on this project.
+We recommend familiarizing yourself with FFTs, audio sampling fundamentals, and the [AudioPrism](https://github.com/udellc/AudioPrism) library before diving into this project.
 
 ## File Structure
 
 ```text
 main/
-├── audio_analysis.cpp   # Implements the AudioAnalysis class: sampling → FFT → AudioPrism modules → caching
-├── audio_analysis.h     # Declares AudioAnalysis public API (runners, getters, resetCache)
-├── nanolux_util.h       # Hardware constants & helpers:
-│                         #   • ANALOG_PIN, SAMPLES, SAMPLING_FREQUENCY  
-│                         #   • MIN_FREQUENCY, MAX_FREQUENCY  
-│                         #   • map(), timing, etc.
-└── nanolux_types.h      # Shared typedefs & structs (Pattern_Data, Strip_Buffer, …)
+├── audio_analysis.cpp   # Implements AudioAnalysis: sampling → FFT → AudioPrism modules → caching
+├── audio_analysis.h     # Declares AudioAnalysis public API (processAudioFrame, getters, resetCache)
+├── nanolux_util.h       # Main loop timing constants and helper functions
+└── nanolux_types.h      # Hardware constants & helpers:
+                         #   • ANALOG_PIN, SAMPLES, SAMPLING_FREQUENCY  
+                         #   • MIN_FREQUENCY, MAX_FREQUENCY  
+                         #   • map(), timing, etc.
 ```
 
 ## Accessing Audio Features
 
-Audio features are accessed through getters in the AudioAnalysis object. 
+Call **`audioAnalysis.processAudioFrame()`** at the start of each loop to sample and FFT the latest audio frame, then use any combination of getters. Results are cached on first access each loop; call **`audioAnalysis.resetCache()`** at the end of your loop to clear all flags.
 
-| Getter                         | Return Type | Description                                  |
-| ------------------------------ | ----------- | -------------------------------------------- |
-| `getVReal()`                   | `double*`   | Raw magnitude spectrum `[0…SAMPLES-1]`       |
-| `getPeak()`                    | `double`    | Dominant frequency (Hz)                      |
-| `getVolume()`                  | `double`    | Mean amplitude                               |
-| `getMaxDelta()`                | `int`       | Largest spectral change between loops        |
-| `getDeltas()`                  | `float*`    | Spectral deltas per bin `[0…SAMPLES/2-1]`    |
-| `getSalientFreqs()`            | `int*`      | Top 3 salient frequency bin indices          |
-| `getCentroid()`                | `float`     | Spectral centroid                            |
-| `getPercussionPresence()`      | `bool`      | True if percussion is detected               |
-| `getNoisiness()`               | `float`     | Noise metric                                 |
-| `getFiveBandSplit(int len)`    | `double*`   | Five‑band energy split, scaled to LED length 
+| Getter                         | Return Type | Description                                   |
+| ------------------------------ | ----------- | --------------------------------------------- |
+| `getVReal()`                   | `float*`    | Raw magnitude spectrum `[0…SAMPLES-1]`        |
+| `getPeak()`                    | `float`     | Dominant frequency in Hz                      |
+| `getVolume()`                  | `float`     | Mean amplitude                                |
+| `getMaxDelta()`                | `int`       | Largest spectral change between loops         |
+| `getDeltas()`                  | `float*`    | Spectral deltas per bin `[0…SAMPLES-1]`       |
+| `getSalientFreqs()`            | `int*`      | Top 3 salient frequency bin indices           |
+| `getCentroid()`                | `float`     | Spectral centroid                             |
+| `getPercussionPresence()`      | `bool`      | `true` if percussion is detected              |
+| `getNoisiness()`               | `float`     | Noise metric                                  |
+| `getFiveBandSplit(int len)`    | `float*`    | Five‑band energy split, mapped to `len` LEDs  |
 
+## Adding a New Analysis Function
 
-## Adding an Analysis Function
-
-In audio_analysis.h, add your storage and flag:
-
+1. **In `audio_analysis.h`**, add your result storage and update flag:
+    ```cpp
     bool   myFeatureUpdated = false;
     MyType myFeature        = {};
-
-In audio_analysis.cpp, add the analysis function implementation and getter:
-
+    ```
+2. **In `audio_analysis.cpp`**, implement the analysis routine and its getter:
+    ```cpp
     void AudioAnalysis::updateMyFeature() {
-    	// compute myFeature
+      // compute myFeature from vReal or other data
     }
 
     MyType AudioAnalysis::getMyFeature() {
-    	if (!myFeatureUpdated) {
-    		updateMyFeature();
-        	myFeatureUpdated = true;
-      	}
-      	return myFeature;
+      if (!myFeatureUpdated) {
+        updateMyFeature();
+        myFeatureUpdated = true;
+      }
+      return myFeature;
     }
+    ```
+3. **In `resetCache()`**, clear your flag:
+    ```cpp
+    void AudioAnalysis::resetCache() {
+      // existing flags...
+      myFeatureUpdated = false;
+    }
+    ```
 
-Remember to reset the flag in resetCache(). This is done to prevent pattern helper functions from running the module multiple times on the same data.
+This pattern ensures each analysis runs at most once per loop and provides a clean, consistent interface for patterns.
 
 ## Example Usage
 
-	void loop() {
-  
-		// 1) sample and FFT to prepare for 
- 		audioAnalysis.runSampleAudio();
- 		audioAnalysis.runComputeFFT();
+```cpp
+void loop() {
+  // 1) Sample and FFT the current audio frame
+  audioAnalysis.processAudioFrame();
 
-  		// 2) run the currently selected pattern, which may call any of the getters:
-  		void pattern() {
-  			double volume      = audioAnalysis.getVolume();
-  			double peakFreq    = audioAnalysis.getPeak();
-  			int    maxDelta    = audioAnalysis.getMaxDelta();
-  			float* deltas      = audioAnalysis.getDeltas();
-  			int*   salients    = audioAnalysis.getSalientFreqs();
-			float  centroid    = audioAnalysis.getCentroid();
- 	  		bool   percussion  = audioAnalysis.getPercussionPresence();
- 	  		float  noisiness   = audioAnalysis.getNoisiness();
-	  		double* fbs        = audioAnalysis.getFiveBandSplit(LED_COUNT);
-	  	}
+  // 2) Run your pattern code, calling any getters:
+  float*   spectrum   = audioAnalysis.getVReal();
+  float    peakFreq   = audioAnalysis.getPeak();
+  float    vol        = audioAnalysis.getVolume();
+  int      maxDelta   = audioAnalysis.getMaxDelta();
+  float*   deltas     = audioAnalysis.getDeltas();
+  int*     salients   = audioAnalysis.getSalientFreqs();
+  float    centroid   = audioAnalysis.getCentroid();
+  bool     percussion = audioAnalysis.getPercussionPresence();
+  float    noise      = audioAnalysis.getNoisiness();
+  float*   bands      = audioAnalysis.getFiveBandSplit(LED_COUNT);
 
-	  	// 3) clear the flags for next loop
-	  	audioAnalysis.resetCache();
-	}
+  // ... drive LEDs based on those features ...
+
+  // 3) Reset all cached flags for the next loop iteration
+  audioAnalysis.resetCache();
+}
+```
+
