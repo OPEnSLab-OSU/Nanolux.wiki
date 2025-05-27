@@ -1,15 +1,12 @@
 # AudioLux Patterns
-***
 
 ## Pattern Explanations
-***
 
 Patterns in AudioLux display different values to LED based on the buf->leds structure. The main goal of a pattern is to update the values to buf->leds based on the goal of that pattern, which usually amounts to transforming a variable read in from our audio analysis programs, and using that information to assign an HSV value to an index in the buf->leds array. Each index corresponds to an LED along the light strip that will be connected to the device. When the AudioLux device goes through its main routine, it will utilize the buf->leds structure in order to tell the LED strip how to utilize its lights.
 
 Each pattern has its own index value, that can be found in the mainPatterns structure in the globals.h file. This value is used to determine which patterns are available to the user, and in what order they will go through for the external Rotary Encoder. Furthermore, patterns have the option of putting in configurations, options to the pattern that the user can change through the Web App.
 
 ## Creating a Pattern
-***
 
 Patterns in our Pattern Library follow a general basic formula.
 1. Call the Audio Analysis functions and assign the result to variables. These functions are dependent on the different aspects of the audio sample that the pattern would like to showcase. The functions that are available to call are listed in the audio_analysis.h file.
@@ -30,7 +27,6 @@ Useful Functions:
 * blend(CHSV color1, CHSV color2, amountToBlend, BlendDirection). This function outputs a color value that's a blend of color1 into color2 by the amount of amountToBlend. BlendDirection are a set of enums that can be found in FastLED's website.
 
 ## Pattern Library
-***
 The patterns that currently exist are as follows:
 * Pixel Frequency - Based on a sufficient volume, a pixel will float to some position on the light strip and fall down
 
