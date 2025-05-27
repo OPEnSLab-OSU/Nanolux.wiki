@@ -8,6 +8,27 @@ Patterns in AudioLux display different values to LED based on the buf->leds stru
 
 Each pattern has its own index value, that can be found in the mainPatterns structure in the globals.h file. This value is used to determine which patterns are available to the user, and in what order they will go through for the external Rotary Encoder. Furthermore, patterns have the option of putting in configurations, options to the pattern that the user can change through the Web App.
 
+## Creating a Pattern
+***
+
+Patterns in our Pattern Library follow a general basic formula.
+1. Call the Audio Analysis functions and assign the result to variables. These functions are dependent on the different aspects of the audio sample that the pattern would like to showcase. The functions that are available to call are listed in the audio_analysis.h file.
+2. From these variables, create a method to determine which LED's should display which color. This is generally determined by figuring out what HSV value would would showcase the state of the audio sample. For example, the Equalizer function maps the LED strip to varying hues as it goes down the strip. It then determines the Value value, or brightness, based on the amplitude of the frequency bin associated with that LED. 
+3. Assign the determined HSV values to the LED. This is most commonly done by setting an item from the buf->leds array to the HSV value of your choice. For example, buf->leds[i] = CHSV(0, 255, 255) sets the LED at position i to red. 
+
+HSV Values:
+Hue - Color, from Red wrapping back around to Red (0 - 255)
+Saturation - How vibrant the color is. The higher the value, the more vivid the hue. The lower the value, the closer it is to a grey. (0-255)
+Value - Also called brightness. Simply how bright the LED will be. (0 - 255)
+HSV values are normally saved in code with CHSV(H value, S value, V value)
+
+Useful Functions:
+* blur1d(buf->leds, len, int v). This function blurs the HSV values of the LED strip. The amount that it blurs is dependent on the int v value. The other arguments are generally used as they are.
+* fadeToBlackBy(buf->leds, len, int v). This function takes the V values of each LED along the strip and subtracts int v from each of them.
+* map/remap(int value, int oldMin, int oldMax, int newMin, int newMax). This function takes a value, and reproportions it from its old range to a new range. Useful for taking values like frequency and volume and setting them to HSV values or the length of the LED strip.
+* rgb2hsv_approximate(buf->leds[i]). This function takes an RGB value and converts it to an HSV value. This function is useful if you want to check the past HSV value of the buf->leds array. For example, SplashTheory uses this to check what the LED strip looked like last call. This function is necessary because buf->leds saves each cell as an RGB value.
+* blend(CHSV color1, CHSV color2, amountToBlend, BlendDirection). This function outputs a color value that's a blend of color1 into color2 by the amount of amountToBlend. BlendDirection are a set of enums that can be found in FastLED's website.
+
 ## Pattern Library
 ***
 The patterns that currently exist are as follows:
