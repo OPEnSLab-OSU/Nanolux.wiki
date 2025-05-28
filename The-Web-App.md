@@ -4,9 +4,18 @@ The web app presents a graphical user interface allowing the configuration of th
 
 The current state of the Web App looks like this:
 
-![AudioLux Web App Settings Page](https://github.com/user-attachments/assets/15b1fe2d-76bb-44d7-b4b3-88f0c9a8a8fe)
+![AudioLux Web App Settings Page](https://github.com/user-attachments/assets/e80e6f31-d3c0-472d-a1df-4e64f28f6444)
+
+![AudioLux Web Advanced App Settings Page](https://github.com/user-attachments/assets/15b1fe2d-76bb-44d7-b4b3-88f0c9a8a8fe)
 
 ![AudioLux Web App Wifi Page](https://github.com/user-attachments/assets/524c063c-d2f2-4181-8f52-2f880f8bd67d)
+
+Additionally, the Web App includes tooltips with brief descriptions tied to each label, and a pattern modal accessed through the "Help" button:
+
+![AudioLux Web App Tooltip](https://github.com/user-attachments/assets/2407d57f-0ba5-487e-8c82-f58dad094e6b)
+
+![AudioLux Web App Pattern Modal](https://github.com/user-attachments/assets/c1335ac6-ee42-4987-a60a-467967b7bfe2)
+
 
 ## Styling
 
