@@ -9,7 +9,7 @@ Each pattern has its own index value, that can be found in the mainPatterns stru
 ## Creating a Pattern
 
 Patterns in our Pattern Library follow a general basic formula.
-1. Call the Audio Analysis functions and assign the result to variables. These functions are dependent on the different aspects of the audio sample that the pattern would like to showcase. The functions that are available to call are listed in the audio_analysis.h file. Further insight into these modules can be found in the 
+1. Call the Audio Analysis getter functions and assign the result to variables. For example (float volume = audioAnalysis.getVolume()). These functions are dependent on the different aspects of the audio sample that the pattern would like to showcase. The functions that are available to call are listed in the audio_analysis.h file. Further insight into these modules can be found in the 
 2. From these variables, create a method to determine which LED's should display which color. This is generally determined by figuring out what HSV value would would showcase the state of the audio sample. For example, the Equalizer function maps the LED strip to varying hues as it goes down the strip. It then determines the Value value, or brightness, based on the amplitude of the frequency bin associated with that LED. 
 3. Assign the determined HSV values to the LED. This is most commonly done by setting an item from the buf->leds array to the HSV value of your choice. For example, buf->leds[i] = CHSV(0, 255, 255) sets the LED at position i to red. 
 
