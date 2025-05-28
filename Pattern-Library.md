@@ -14,9 +14,9 @@ Patterns in our Pattern Library follow a general basic formula.
 3. Assign the determined HSV values to the LED. This is most commonly done by setting an item from the buf->leds array to the HSV value of your choice. For example, buf->leds[i] = CHSV(0, 255, 255) sets the LED at position i to red. 
 
 HSV Values:
-Hue - Color, from Red wrapping back around to Red (0 - 255)
-Saturation - How vibrant the color is. The higher the value, the more vivid the hue. The lower the value, the closer it is to a grey. (0-255)
-Value - Also called brightness. Simply how bright the LED will be. (0 - 255)
+* Hue - Color, from Red wrapping back around to Red (0 - 255)
+* Saturation - How vibrant the color is. The higher the value, the more vivid the hue. The lower the value, the closer it is to a grey. (0-255)
+* Value - Also called brightness. Simply how bright the LED will be. (0 - 255)
 HSV values are normally saved in code with CHSV(H value, S value, V value)
 
 Useful Functions:
