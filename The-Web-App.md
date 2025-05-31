@@ -36,17 +36,13 @@ This is a high-level view of the current implementation:
 
 For a high-level view of the entire project, go here: [AudioLux High-Level View](https://lucid.app/lucidspark/6134d4ff-84e1-4902-91ae-1eaeac36381b/edit?viewport_loc=-3066%2C-1262%2C8788%2C4508%2C0_0&invitationId=inv_127be555-972b-43b0-a817-1c37f2240c82) (an account is needed to view the chart).
 
->Coloring Legend:
-
->BLUE: An end-user interactable component of the project.
-
->PURPLE: A web app subdirectory.
-
->GREEN: A specific file or related group of files (related .js and .css files in the frontend or .h and .cpp files in the backend).
-
->ORANGE: A labeled category showing the breakdown of a specific file.
-
->YELLOW: Groups of related functions (mostly API endpoints) with a description to connect the web app and device firmware.
+> Coloring Legend:
+>
+> BLUE: An end-user interactable component of the project.
+> PURPLE: A web app subdirectory.
+> GREEN: A specific file or related group of files (related .js and .css files in the frontend or .h and .cpp files in the backend).
+> ORANGE: A labeled category showing the breakdown of a specific file.
+> YELLOW: Groups of related functions (mostly API endpoints) with a description to connect the web app and device firmware.
 
 
 ## Building the Web App
