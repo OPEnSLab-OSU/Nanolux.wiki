@@ -34,6 +34,8 @@ This is a high-level view of the current implementation:
 
 ![webapp breakdown](https://github.com/user-attachments/assets/03ab46c8-fa2d-464f-a8e3-36bf51e0e1bf)
 
+>NOTE: For a high-level view of the entire project, go here: [AudioLux High-Level View](https://lucid.app/lucidspark/6134d4ff-84e1-4902-91ae-1eaeac36381b/edit?viewport_loc=-3066%2C-1262%2C8788%2C4508%2C0_0&invitationId=inv_127be555-972b-43b0-a817-1c37f2240c82) (an account is needed to view the chart).
+
 ## Building the Web App
 
 To get started, you will need node and npm installed in your system. Currently, the build process is based on Node.js version 14.17.1 and npm version 6.14.13. If you don't have node in your system consult the [official installing guide](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm). It is highly suggested that you use a node version manager like [nvm](https://github.com/creationix/nvm) (or [nvm-windows](https://github.com/coreybutler/nvm-windows)). Check the [install guide](https://www.freecodecamp.org/news/node-version-manager-nvm-install-guide/) formore information.
