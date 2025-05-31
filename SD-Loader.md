@@ -36,16 +36,14 @@ If you choose to purchase a breakout board, identify pins through supplied vendo
 
 [Image Source](https://learn.adafruit.com/adafruit-huzzah32-esp32-feather/pinouts)
 
-## How do I enable and use SD Loader?
+## How do I use SD Loader?
 
-In the ESP32 codebase, navigate to webserver.h and ensure the macro SD_LOADER is uncommented.
-
-Once that's done, compile the web app and clean it using the following commands:
+Compile the web app and clean it using the following commands:
 
 `npm run build`
 
 `npm run clean`
 
-Copy all files from the "build" folder to the SD card's root directory. Then, insert the SD card into the slot connected to the Audiolux.
+Copy all files from the "build" folder to the SD card's root directory. Then, insert the SD card into the slot connected to the Audiolux device.
 
 For more detailed steps for using SD loader, go here: [Uploading the Web App to the SD Card](https://github.com/OPEnSLab-OSU/Nanolux/wiki/The-Web-App#uploading-the-web-app-to-the-sd-card)
