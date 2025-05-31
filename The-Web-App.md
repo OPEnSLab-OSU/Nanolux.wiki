@@ -39,9 +39,13 @@ For a high-level view of the entire project, go here: [AudioLux High-Level View]
 > Coloring Legend:
 >
 > BLUE: An end-user interactable component of the project.
+>
 > PURPLE: A web app subdirectory.
+>
 > GREEN: A specific file or related group of files (related .js and .css files in the frontend or .h and .cpp files in the backend).
+>
 > ORANGE: A labeled category showing the breakdown of a specific file.
+>
 > YELLOW: Groups of related functions (mostly API endpoints) with a description to connect the web app and device firmware.
 
 
