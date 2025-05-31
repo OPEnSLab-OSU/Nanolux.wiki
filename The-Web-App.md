@@ -32,7 +32,7 @@ The application is very simple and based on [Preact.js](https://preactjs.com/), 
 
 This is a high-level view of the current implementation:
 
-[webapp breakdown.pdf](https://github.com/user-attachments/files/20536577/webapp.breakdown.pdf)
+![webapp breakdown](https://github.com/user-attachments/assets/03ab46c8-fa2d-464f-a8e3-36bf51e0e1bf)
 
 ## Building the Web App
 
