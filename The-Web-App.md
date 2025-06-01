@@ -151,11 +151,11 @@ CLI scripts for testing the web app should be used after the initial web app set
 
 >NOTE: As Lighthouse was developed by Google, it's required to have Google Chrome installed and open when using either `lhci:collect` or `lhci:assert`, otherwise the tests fail to execute properly.
 
-
+<br>
 
 >**NOTE: `npm run lint`, `npm run lhci:collect` and `npm run lhci:assert` are integrated into GitHub Actions. Whenever a commit or PR in the main repository modifies anything under the `WebApp/` directory, those tests automatically run to make sure the web app doesn’t break.**
 
-
+<br>
 
 >**NOTE: As of June 2025, `npm run lint` shows 10 warnings. These issues are non-breaking, but should be fixed.**
 >
