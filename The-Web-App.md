@@ -53,7 +53,7 @@ For a high-level view of the entire project, go here: [AudioLux High-Level View]
 
 To get started, you will need node and npm installed in your system. Currently, the build process is based on Node.js version 14.17.1 and npm version 6.14.13. If you don't have node in your system consult the [official installing guide](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm). It is highly suggested that you use a node version manager like [nvm](https://github.com/creationix/nvm) (or [nvm-windows](https://github.com/coreybutler/nvm-windows)). Check the [install guide](https://www.freecodecamp.org/news/node-version-manager-nvm-install-guide/) formore information.
 
-Once you have node and npm in your system, clone the repo, go to the WebApp folder and use the CLI commands below to install, build, and run the application.
+Once you have node and npm in your system, clone the repo, go to the WebApp folder and use the CLI commands below to install, build, run and test the application.
 
 
 ### CLI Commands
@@ -68,7 +68,7 @@ npm run dev
 # build for production with minification
 npm run build
 
-# remove unnecessary files from the production build
+# WINDOWS ONLY: remove unnecessary files from the production build
 npm run clean
 
 # test the production build locally
@@ -76,9 +76,18 @@ npm run serve
 
 # run tests with jest and enzyme
 npm run test
+
+# run static tests on source code with babel and jsx-a11y
+npm run lint
+
+# run tests on live app with lighthouse
+npm run lhci:collect
+npm run lhci:assert
 ```
 
 For a detailed explanation of how things work, check out the [CLI Readme](https://github.com/developit/preact-cli/blob/master/README.md).
+
+For more details on testing the web app check [Testing the web app](#testing-the-web-app)
 
 ## Uploading the Web App to the SD card
 
@@ -119,4 +128,33 @@ Now the SD card can be ejected from your device and inserted into the SD card sl
 
 By following these steps, you can successfully build the AudioLux Web App and deploy it with the device.
 
+# Testing the web app
+
+CLI scripts for testing the web app should be used after the initial web app setup and after any modifications are made within the `WebApp` directory of the AudioLux project. Here is a general breakdown of each testing script:
+
+`npm run test`: Utilizes jest and enzyme in the `tests` suite to ensure:
+
+ - The Header component is rendered with the correct 'AudioLux' text and appropriate number of nav items (2).
+ - The NumericSlider component is rendered with the correct number of input items (2).
+
+`npm run lint`: Utilizes Babel and jsx-a11y with the `.babelrc` and `.eslintrc.cjs` config files to statically test .js files and ensure that a11y best practices are implemented (e.g. form labels, ARIA attributes, keyboard and click handlers, valid roles, etc.).
+
+>For more information on a11y compliance, please visit: [a11yproject](https://www.a11yproject.com/checklist/).
+
+`npm run lhci:collect`: Utilizes Lighthouse with the `.lighthouserc.js` config file to build and serve the production bundle, then run headless Lighthouse audits against the web app's URLs (/ and /wifi). Audit results are saved in a local `/WebApp/.lighthouseci/` directory. To view the results, double-click on an .html file inside the `.lighthouseci` directory to open it in your default browswer (or right-click -> Open with -> choose an app).
+
+`npm run lhci:assert`: Lighthouse runs audits for performance, accessibility, best practices, and search engine optimization. This test is set up similarly to `npm run lhci:collect`; however, instead of storing all of the audit results in .html files, it simply asserts that the accessibility score is passing (≥90%) for each of the web app's URLs.
+
+>NOTE: As Lighthouse was developed by Google, it's required to have Google Chrome installed and open when using either `lhci:collect` or `lhci:assert`, otherwise the tests fail to execute properly.
+
+
+>**`npm run lint`, `npm run lhci:collect` and `npm run lhci:assert` are integrated into GitHub Actions. Whenever a commit or PR in the main repository modifies anything under the `WebApp/` directory, those tests automatically run to make sure the web app doesn’t break.**
+
+>**NOTE: As of June 2025, `npm run lint` shows 10 warnings. These issues are non-breaking, but should be fixed.
+>**
+>**Additionally, the results from `lhci:collect` are as follows:
+>**Settings page: Performance=87, Accessibility=100, Best Practices=79, SEO=91.
+>**WiFi Page: Performance=100, Accessibility=100, Best Practices=79, SEO=91.
+>**
+>**All failed audits are non-breaking issues; however, should be fixed to ensure the highest quality performance, accessibility, best practices, and search engine optimization.
 
