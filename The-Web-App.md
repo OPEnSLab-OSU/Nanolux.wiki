@@ -150,11 +150,13 @@ CLI scripts for testing the web app should be used after the initial web app set
 
 >**`npm run lint`, `npm run lhci:collect` and `npm run lhci:assert` are integrated into GitHub Actions. Whenever a commit or PR in the main repository modifies anything under the `WebApp/` directory, those tests automatically run to make sure the web app doesn’t break.**
 
->**NOTE: As of June 2025, `npm run lint` shows 10 warnings. These issues are non-breaking, but should be fixed.
->**
->**Additionally, the results from `lhci:collect` are as follows:
->**Settings page: Performance=87, Accessibility=100, Best Practices=79, SEO=91.
->**WiFi Page: Performance=100, Accessibility=100, Best Practices=79, SEO=91.
->**
->**All failed audits are non-breaking issues; however, should be fixed to ensure the highest quality performance, accessibility, best practices, and search engine optimization.
+>**NOTE: As of June 2025, `npm run lint` shows 10 warnings. These issues are non-breaking, but should be fixed.**
+>
+>**Additionally, the results from `lhci:collect` are as follows:**
+>
+>**Settings page: Performance=87, Accessibility=100, Best Practices=79, SEO=91.**
+>
+>**WiFi Page: Performance=100, Accessibility=100, Best Practices=79, SEO=91.**
+>
+>**All failed audits are non-breaking issues; however, should be fixed to ensure the highest quality performance, accessibility, best practices, and search engine optimization.**
 
