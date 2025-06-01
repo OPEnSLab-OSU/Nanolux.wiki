@@ -166,7 +166,7 @@ CLI scripts for testing the web app should be used after the initial web app set
 >
 >**Settings page: Performance=87, Accessibility=100, Best Practices=79, SEO=91.**
 >
->**WiFi Page: Performance=100, Accessibility=100, Best Practices=79, SEO=91.**
+>**WiFi page: Performance=100, Accessibility=100, Best Practices=79, SEO=91.**
 >
 >**All failed audits are non-breaking issues; however, should be fixed to ensure the highest quality performance, accessibility, best practices, and search engine optimization.**
 
