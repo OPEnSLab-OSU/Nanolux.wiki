@@ -32,7 +32,7 @@ The application is very simple and based on [Preact.js](https://preactjs.com/), 
 
 This is a high-level view of the current implementation:
 
-![webapp breakdown](https://github.com/user-attachments/assets/03ab46c8-fa2d-464f-a8e3-36bf51e0e1bf)
+![webapp breakdown](https://github.com/user-attachments/assets/0d963b15-a872-48d3-adab-40014a351759)
 
 For a high-level view of the entire project, go here: [AudioLux High-Level View](https://lucid.app/lucidspark/6134d4ff-84e1-4902-91ae-1eaeac36381b/edit?viewport_loc=-3066%2C-1262%2C8788%2C4508%2C0_0&invitationId=inv_127be555-972b-43b0-a817-1c37f2240c82) (an account is needed to view the chart).
 
