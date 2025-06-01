@@ -128,6 +128,7 @@ Now the SD card can be ejected from your device and inserted into the SD card sl
 
 By following these steps, you can successfully build the AudioLux Web App and deploy it with the device.
 
+
 # Testing the web app
 
 CLI scripts for testing the web app should be used after the initial web app setup and after any modifications are made within the `WebApp` directory of the AudioLux project. Here is a general breakdown of each testing script:
@@ -137,18 +138,24 @@ CLI scripts for testing the web app should be used after the initial web app set
  - The Header component is rendered with the correct 'AudioLux' text and appropriate number of nav items (2).
  - The NumericSlider component is rendered with the correct number of input items (2).
 
+
 `npm run lint`: Utilizes Babel and jsx-a11y with the `.babelrc` and `.eslintrc.cjs` config files to statically test .js files and ensure that a11y best practices are implemented (e.g. form labels, ARIA attributes, keyboard and click handlers, valid roles, etc.).
 
 >For more information on a11y compliance, please visit: [a11yproject](https://www.a11yproject.com/checklist/).
+
 
 `npm run lhci:collect`: Utilizes Lighthouse with the `.lighthouserc.js` config file to build and serve the production bundle, then run headless Lighthouse audits against the web app's URLs (/ and /wifi). Audit results are saved in a local `/WebApp/.lighthouseci/` directory. To view the results, double-click on an .html file inside the `.lighthouseci` directory to open it in your default browswer (or right-click -> Open with -> choose an app).
 
 `npm run lhci:assert`: Lighthouse runs audits for performance, accessibility, best practices, and search engine optimization. This test is set up similarly to `npm run lhci:collect`; however, instead of storing all of the audit results in .html files, it simply asserts that the accessibility score is passing (≥90%) for each of the web app's URLs.
 
+
 >NOTE: As Lighthouse was developed by Google, it's required to have Google Chrome installed and open when using either `lhci:collect` or `lhci:assert`, otherwise the tests fail to execute properly.
 
 
->**`npm run lint`, `npm run lhci:collect` and `npm run lhci:assert` are integrated into GitHub Actions. Whenever a commit or PR in the main repository modifies anything under the `WebApp/` directory, those tests automatically run to make sure the web app doesn’t break.**
+
+>**NOTE: `npm run lint`, `npm run lhci:collect` and `npm run lhci:assert` are integrated into GitHub Actions. Whenever a commit or PR in the main repository modifies anything under the `WebApp/` directory, those tests automatically run to make sure the web app doesn’t break.**
+
+
 
 >**NOTE: As of June 2025, `npm run lint` shows 10 warnings. These issues are non-breaking, but should be fixed.**
 >
