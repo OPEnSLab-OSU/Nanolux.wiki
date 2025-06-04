@@ -51,7 +51,7 @@ For a high-level view of the entire project, go here: [AudioLux High-Level View]
 
 ## Deploying the Web App
 
-To get started, you will need node and npm installed in your system. Currently, the deployment process is based on Node.js version 14.17.1 and npm version 6.14.13. If you don't have node in your system consult the [official installing guide](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm). It is highly suggested that you use a node version manager like [nvm](https://github.com/creationix/nvm) (or [nvm-windows](https://github.com/coreybutler/nvm-windows)). Check the [install guide](https://www.freecodecamp.org/news/node-version-manager-nvm-install-guide/) formore information.
+To get started, you will need node and npm installed in your system. Currently, the deployment process is based on Node.js version 14.17.1 and npm version 6.14.13. If you don't have node in your system consult the [official installing guide](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm). It is highly suggested that you use a node version manager like [nvm](https://github.com/creationix/nvm) (or [nvm-windows](https://github.com/coreybutler/nvm-windows)). Check the [install guide](https://www.freecodecamp.org/news/node-version-manager-nvm-install-guide/) for more information.
 
 Once you have node and npm in your system, clone the repo, go to the `WebApp` folder and use the CLI commands below to install, build, run and test the application.
 
@@ -181,7 +181,7 @@ CLI scripts for testing the Web App should be used after any modifications are m
 >
 >
 >Nanolux\WebApp\src\components\save_entry\index.js\
->23:3  warning  Unexpected var, use let or const instead  no-var
+>&nbsp;&nbsp;&nbsp;&nbsp;23:3  warning  Unexpected var, use let or const instead  no-var
 >
 >
 >Nanolux\WebApp\src\components\strip_settings\index.js\
