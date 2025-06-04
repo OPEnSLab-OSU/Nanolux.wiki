@@ -49,11 +49,11 @@ For a high-level view of the entire project, go here: [AudioLux High-Level View]
 >YELLOW: Groups of related functions (mostly API endpoints) with a description to connect the web app and device firmware.
 
 
-## Building the Web App
+## Deploying the Web App
 
-To get started, you will need node and npm installed in your system. Currently, the build process is based on Node.js version 14.17.1 and npm version 6.14.13. If you don't have node in your system consult the [official installing guide](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm). It is highly suggested that you use a node version manager like [nvm](https://github.com/creationix/nvm) (or [nvm-windows](https://github.com/coreybutler/nvm-windows)). Check the [install guide](https://www.freecodecamp.org/news/node-version-manager-nvm-install-guide/) formore information.
+To get started, you will need node and npm installed in your system. Currently, the deployment process is based on Node.js version 14.17.1 and npm version 6.14.13. If you don't have node in your system consult the [official installing guide](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm). It is highly suggested that you use a node version manager like [nvm](https://github.com/creationix/nvm) (or [nvm-windows](https://github.com/coreybutler/nvm-windows)). Check the [install guide](https://www.freecodecamp.org/news/node-version-manager-nvm-install-guide/) formore information.
 
-Once you have node and npm in your system, clone the repo, go to the WebApp folder and use the CLI commands below to install, build, run and test the application.
+Once you have node and npm in your system, clone the repo, go to the `WebApp` folder and use the CLI commands below to install, build, run and test the application.
 
 
 ### CLI Commands
@@ -85,53 +85,59 @@ npm run lhci:collect
 npm run lhci:assert
 ```
 
-For a detailed explanation of how things work, check out the [CLI Readme](https://github.com/developit/preact-cli/blob/master/README.md).
+For a detailed explanation of how CLI commands work, check out the [CLI Readme](https://github.com/developit/preact-cli/blob/master/README.md).
 
-For more details on testing the web app check [Testing the web app](#testing-the-web-app)
+For more details on testing the web app check [Testing the Web App](#testing-the-web-app)
 
-## Uploading the Web App to the SD card
+## Setting up the SD card
 
-The Web App is separate from the firmware that runs on the AudioLux device. Once the Web App is built, it must be transferred to an SD card that can be connected to the AudioLux device.
+The Web App is separate from the firmware that runs on the AudioLux device. Instead, once the Web App is built, the files are stored on an SD card that the AudioLux device accesses to serve the Web App.
 
-The web app is built for deployment using the `npm run build` command, as mentioned above. Once done, the app files will be in a `build` directory of the Web App folder. The following files and folders must be copied to the SD card:
-
- - The `assets` folder and its contents.
- - All the `.html`, `.js`, and `.json` files.
- - All the `.css` files.
-
-Do _not_ copy the map files. Do _not_ copy the ssr-build folder. These can be removed from the `build` directory with the `npm run clean` command, as mentioned above.
-
-[See below for instructions on how to upload the web app to the SD card](#setting-up-the-SD-card).
-
->NOTE: Replacing the contents of the SD card will delete any state saved to the card. In other words, all settings will revert to defaults and the device will lose any local network configuration it might have saved.
-
-
-# Setting up the SD card
-
-As mentioned above, the Web App served by the AudioLux is not part of the firmware executable. Instead, the web app files are stored on an SD card that the AudioLux device accesses to serve the Web App.
-
-To upload to the SD card, first connect your SD card to a computer using a USB card reader. The SD card should show up in your device's file management application (File Explorer if using Windows or Finder if using MacOS), as seen below:
+To set up the SD card, first connect your SD card to a computer using a USB card reader. The SD card should show up in your device's file management application (File Explorer if using Windows or Finder if using MacOS), as seen below:
 
 ![SD card audiolux](https://github.com/user-attachments/assets/88858d11-c0f7-458f-a33d-c7fb94c91ddd)
 
-Ensure that the SD card is formatted as FAT32. This can be done right-clicking on the SD card in your file system and selecting `format...`, then selecting FAT32 under `File system`, as seen below:
+Ensure that the SD card is formatted as FAT32 by right-clicking on the SD card in your file system and selecting `format...`. If the dropdown below `File system` does not already show FAT32, select the dropdown, select FAT32, and then click on start to reformat the SD card. Your SD card format should look similar to the image below:
 
 ![SD formatting audiolux](https://github.com/user-attachments/assets/397063ac-668e-4448-ab09-fa135d810589)
 
 >NOTE: SD cards with a capacity over 32GB are formatted as exFAT and may not have FAT32 listed for formatting, thus may be incompatible with the ESP32 microcontroller on the AudioLux device. Additionally, formatting the SD card will remove all files from the SD card, so upload the Web App files to the card after it has been formatted correctly.
 
-Once the SD card is found in your file system and formatted correctly, the Web App's files in the `build` directory can be copied to the root directory of the SD card. The SD card file system should look similar to this when done correctly:
+Once the SD card is found in your file system and formatted correctly, the Web App files can be built and uploaded to the SD card by following the steps in [Uploading the Web App to the SD card](#uploading-the-web-app-to-the-sd-card).
+
+
+## Uploading the Web App to the SD card
+
+Before the Web App can be built for deployment, all of the dependencies related to the Web App have to first be installed. This is done by directing your CLI to the `WebApp` directory inside of the Nanolux repository (in other words `[path_to_your_cloned_repo]/Nanolux/WebApp`) and then using the `npm install` command mentioned above.
+
+The Web App can then be built for deployment using the `npm run build` command. Once done, the app files will be in a `build` directory in the `WebApp` folder. The following files and folders must be copied from the `build` directory to the root directory of the SD card:
+
+ - The `assets` folder and its contents.
+ - All of the `.html`, `.js`, and `.json` files.
+ - All of the `.css` files.
+
+IMPORTANT: Building the Web App will also create `map` files and an `ssr-build` folder inside of the `build` directory. When copying the files to the SD card:
+
+**Do _NOT_ copy the `map` files.**
+
+**Do _NOT_ copy the `ssr-build` folder.**
+
+If using Windows, these can be removed from the `build` directory with the `npm run clean` command, as mentioned above.
+
+>NOTE: Replacing the contents of the SD card will delete any state saved to the card. In other words, all settings will revert to defaults and the device will lose any local network configuration it might have saved.
+
+When done correctly, the SD card file system should look similar to this:
 
 ![SD card done](https://github.com/user-attachments/assets/b6a30496-6f3f-4ccb-b97a-e912fbf57230)
 
-Now the SD card can be ejected from your device and inserted into the SD card slot on the AudioLux device.
+Once the Web App files have been properly uploaded, the SD card can be ejected from your computer and inserted into the SD card slot on your AudioLux device.
 
-By following these steps, you can successfully build the AudioLux Web App and deploy it with the device.
+By following these steps, you can successfully setup the SD card, build the AudioLux Web App, upload the Web App's files to the SD card, and deploy it with the device. To connect to the Web App, follow the steps in [Using the AudioLux Device](https://github.com/OPEnSLab-OSU/Nanolux#using-the-audiolux-device).
 
 
-# Testing the web app
+## Testing the Web App
 
-CLI scripts for testing the web app should be used after the initial web app setup and after any modifications are made within the `WebApp` directory of the AudioLux project. Here is a general breakdown of each testing script:
+CLI scripts for testing the Web App should be used after any modifications are made within the `WebApp` directory of the AudioLux project. Here is a general breakdown of each testing script:
 
 `npm run test`: Utilizes jest and enzyme in the `tests` suite to ensure:
 
@@ -146,9 +152,9 @@ CLI scripts for testing the web app should be used after the initial web app set
 
 <br>
 
-`npm run lhci:collect`: Utilizes Lighthouse with the `.lighthouserc.js` config file to build and serve the production bundle, then run headless Lighthouse audits against the web app's URLs (/ and /wifi). Audit results are saved in a local `/WebApp/.lighthouseci/` directory. To view the results, double-click on an .html file inside the `.lighthouseci` directory to open it in your default browswer (or right-click -> Open with -> choose an app).
+`npm run lhci:collect`: Utilizes Lighthouse with the `.lighthouserc.js` config file to build and serve the production bundle, then run headless Lighthouse audits against the Web App's URLs (/ and /wifi). Audit results are saved in a local `/WebApp/.lighthouseci/` directory. To view the results, double-click on an .html file inside the `.lighthouseci` directory to open it in your default browswer (or right-click -> Open with -> choose an app).
 
-`npm run lhci:assert`: Lighthouse runs audits for performance, accessibility, best practices, and search engine optimization. This test is set up similarly to `npm run lhci:collect`; however, instead of storing all of the audit results in .html files, it simply asserts that the accessibility score is passing (≥90%) for each of the web app's URLs.
+`npm run lhci:assert`: Lighthouse runs audits for performance, accessibility, best practices, and search engine optimization. This test is set up similarly to `npm run lhci:collect`; however, instead of storing all of the audit results in .html files, it simply asserts that the accessibility score is passing (≥90%) for each of the Web App's URLs.
 
 <br>
 
@@ -160,13 +166,45 @@ CLI scripts for testing the web app should be used after the initial web app set
 
 <br>
 
->**NOTE: As of June 2025, `npm run lint` shows 10 warnings. These issues are non-breaking, but should be fixed.**
+>**NOTE: As of June 2025, `npm run lint` shows 10 warnings. These 10 issues are non-breaking, but should be fixed:**
 >
+>Nanolux\WebApp\src\components\config_drop_down\index.js\
+>&nbsp;&nbsp;&nbsp;&nbsp;57:8  warning  React Hook useEffect has missing dependencies: 'configs', 'current', 'structureRef', and 'update'. Either include them or remove the dependency array. If 'update' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
+>
+>
+>Nanolux\WebApp\src\components\numeric_slider\index.js\
+>&nbsp;&nbsp;&nbsp;&nbsp;45:8  warning  React Hook useEffect has missing dependencies: 'current', 'max', 'min', 'structure_ref', and 'update'. Either include them or remove the dependency array. If 'update' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
+>
+>
+>Nanolux\WebApp\src\components\pattern_settings\index.js\
+>&nbsp;&nbsp;&nbsp;&nbsp;58:8  warning  React Hook useEffect has a missing dependency: 'num'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+>
+>
+>Nanolux\WebApp\src\components\save_entry\index.js\
+>23:3  warning  Unexpected var, use let or const instead  no-var
+>
+>
+>Nanolux\WebApp\src\components\strip_settings\index.js\
+>&nbsp;&nbsp;&nbsp;&nbsp;130:3   warning  Unexpected var, use let or const instead  no-var\
+>&nbsp;&nbsp;&nbsp;&nbsp;131:7   warning  Unexpected var, use let or const instead  no-var\
+>&nbsp;&nbsp;&nbsp;&nbsp;203:13  warning  Unnecessary 'else' after 'return'         no-else-return
+>
+>
+>Nanolux\WebApp\src\components\wifi_selector\index.js\
+>&nbsp;&nbsp;&nbsp;&nbsp;43:8  warning  React Hook useEffect has a missing dependency: 'getWifiInfo'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+>
+>
+>Nanolux\WebApp\src\routes\wifi\index.js\
+>&nbsp;&nbsp;&nbsp;&nbsp;81:8  warning  React Hook useEffect has a missing dependency: 'loadHostname'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+
 >**Additionally, the results from `lhci:collect` are as follows:**
 >
->**Settings page: Performance=87, Accessibility=100, Best Practices=79, SEO=91.**
+>**Settings page:**
+>Performance=87, Accessibility=100, Best Practices=79, SEO=91.
 >
->**WiFi page: Performance=100, Accessibility=100, Best Practices=79, SEO=91.**
+>**WiFi page:**
+>Performance=100, Accessibility=100, Best Practices=79, SEO=91.
 >
->**All failed audits are non-breaking issues; however, should be fixed to ensure the highest quality performance, accessibility, best practices, and search engine optimization.**
+>**Any currently failing audits are non-breaking; however, should also be fixed to ensure the highest quality performance, accessibility, best practices, and search engine optimization.**
 
